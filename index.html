@@ -683,7 +683,7 @@
 
     .field { margin-bottom: 13px; }
     .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--blue-950); margin-bottom: 6px; }
-    .field input[type="text"], .field select, .field textarea {
+    .field input[type="text"], .field input[type="date"], .field select, .field textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid var(--border);
@@ -1101,6 +1101,105 @@
       background: var(--success-bg);
       color: var(--success);
       border-color: var(--success-border);
+    }
+    .chip-date {
+      background: var(--chip-muted-bg);
+      color: var(--text);
+      border-color: var(--chip-muted-border);
+    }
+    .date-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+    }
+    .date-input-row input[type="date"] {
+      flex: 1;
+      min-width: 0;
+    }
+    .btn-date-quick {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 0 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .btn-date-quick:hover {
+      border-color: var(--blue-600);
+      color: var(--blue-700);
+      background: var(--blue-50);
+    }
+    .date-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: -2px 0 12px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .date-filter-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .date-filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .date-filter-chip.active {
+      background: var(--blue-600);
+      color: #fff;
+      border-color: var(--blue-600);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .inline-date-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      margin-bottom: 9px;
+    }
+    .inline-date-box label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue-950);
+      white-space: nowrap;
+      margin: 0;
+    }
+    .inline-date-box input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: var(--surface-elevated);
+      color: var(--text);
+      outline: none;
+    }
+    .inline-date-box input[type="date"]:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
     .chip-pay-pending {
       background: var(--warn-bg);
@@ -1580,6 +1679,7 @@
         </div>
 
         <div id="routeMethodNote" style="display:none; font-size:0.75rem; color:var(--muted); margin:-4px 0 12px;"></div>
+        <div id="dateFilterBar" class="date-filter-bar" style="display:none;"></div>
         <div id="stopList" class="stop-list"></div>
       </div>
 
@@ -1595,8 +1695,12 @@
         <input id="clientSearch" class="search-input" type="search" placeholder="Buscar por nome, cidade ou endereço..." oninput="renderClientsView()" />
 
         <div id="bulkAddBar" style="display:none; margin-top:10px;">
+          <div class="inline-date-box">
+            <label for="bulkFixedDate">📅 Data da Rota:</label>
+            <input id="bulkFixedDate" type="date" />
+          </div>
           <button class="btn btn-primary" style="width:100%;" onclick="addSelectedFixedToRoute()">
-            Adicionar <span id="selectedFixedCount">0</span> selecionado(s) à Rota do Dia
+            Adicionar <span id="selectedFixedCount">0</span> selecionado(s) à Rota
           </button>
         </div>
 
@@ -1790,6 +1894,14 @@
           </div>
         </div>
         <div class="field">
+          <label for="inpStopDate">Data da Rota / Entrega</label>
+          <div class="date-input-row">
+            <input id="inpStopDate" type="date" />
+            <button type="button" class="btn-date-quick" onclick="setStopDateOffset(0)">Hoje</button>
+            <button type="button" class="btn-date-quick" onclick="setStopDateOffset(1)">Amanhã</button>
+          </div>
+        </div>
+        <div class="field">
           <label for="inpStopName">Nome do Cliente / Local</label>
           <input id="inpStopName" type="text" placeholder="Ex.: Depósito Central / Mercado Silva" />
         </div>
@@ -1875,6 +1987,10 @@
       </div>
 
       <div id="modalTabFixos" style="display:none;">
+        <div class="inline-date-box">
+          <label for="modalFixedDate">📅 Data das paradas:</label>
+          <input id="modalFixedDate" type="date" />
+        </div>
         <input id="modalFixedSearch" class="search-input" type="search" placeholder="Filtrar clientes fixos..." oninput="renderModalFixedList()" />
         <div id="modalFixedList" style="margin-top:10px; max-height:42dvh; overflow-y:auto;"></div>
         <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="confirmModalFixedSelection()">
@@ -2095,6 +2211,55 @@
     let selectedFixedIds = new Set();
     let modalSelectedFixedIds = new Set();
     let deferredPrompt = null;
+    let activeDateFilter = 'all';
+
+    function getLocalDateISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function normalizeRouteDate(val) {
+      const s = String(val || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      return getLocalDateISO(0);
+    }
+
+    function formatDateBR(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatDateChipLabel(isoStr) {
+      if (!isoStr) return '';
+      const today = getLocalDateISO(0);
+      const tomorrow = getLocalDateISO(1);
+      const yesterday = getLocalDateISO(-1);
+      const [, m, d] = isoStr.split('-');
+      if (isoStr === today) return `Hoje (${d}/${m})`;
+      if (isoStr === tomorrow) return `Amanhã (${d}/${m})`;
+      if (isoStr === yesterday) return `Ontem (${d}/${m})`;
+      return formatDateBR(isoStr);
+    }
+
+    function setStopDateOffset(days) {
+      const el = document.getElementById('inpStopDate');
+      if (el) el.value = getLocalDateISO(days);
+    }
+
+    function getActiveStops() {
+      if (activeDateFilter === 'all') return stops;
+      return stops.filter(s => (s.routeDate || '') === activeDateFilter);
+    }
+
+    function setDateFilter(dateKey) {
+      activeDateFilter = dateKey || 'all';
+      renderRouteView();
+    }
 
     if (!stops) {
       stops = DEFAULT_CLIENTS.map(c => ({
@@ -2108,6 +2273,7 @@
         freight: Number(c.freight) || 0,
         paid: false,
         paidAt: null,
+        routeDate: getLocalDateISO(0),
         lat: c.lat,
         lng: c.lng,
         done: false,
@@ -2122,7 +2288,8 @@
         type: s.type === 'coleta' ? 'coleta' : 'entrega',
         freight: Number(s.freight) || 0,
         paid: !!s.paid,
-        paidAt: s.paidAt || null
+        paidAt: s.paidAt || null,
+        routeDate: normalizeRouteDate(s.routeDate)
       }));
     }
 
@@ -2162,14 +2329,15 @@
       return type === 'coleta' ? 'Coleta' : 'Entrega';
     }
 
-    function getFinancialSummary() {
+    function getFinancialSummary(targetStops = null) {
+      const list = targetStops || getActiveStops();
       let total = 0;
       let paid = 0;
       let pending = 0;
       let paidCount = 0;
       let pendingCount = 0;
       let countWithFreight = 0;
-      stops.forEach(s => {
+      list.forEach(s => {
         const val = Number(s.freight) || 0;
         if (val > 0) {
           countWithFreight++;
@@ -3133,8 +3301,10 @@
     }
 
     async function optimizeRoute() {
-      const pending = stops.filter(s => !s.done);
-      const done = stops.filter(s => s.done);
+      const activeList = getActiveStops();
+      const otherStops = activeDateFilter === 'all' ? [] : stops.filter(s => (s.routeDate || '') !== activeDateFilter);
+      const pending = activeList.filter(s => !s.done);
+      const done = activeList.filter(s => s.done);
 
       if (pending.length === 0) {
         showToast('Adicione pelo menos uma parada pendente para otimizar.');
@@ -3184,7 +3354,7 @@
           totalDurS += matrix.durations[prevIdx][0] || 0;
         }
 
-        stops = [...reorderedPending, ...done];
+        stops = [...reorderedPending, ...done, ...otherStops];
         isOptimized = true;
         routeMeta = {
           distKm: Math.round((totalDistM / 1000) * 10) / 10,
@@ -3240,7 +3410,7 @@
     }
 
     function getPendingBatches() {
-      const pending = stops.filter(s => !s.done);
+      const pending = getActiveStops().filter(s => !s.done);
       const batches = [];
       for (let i = 0; i < pending.length; i += 10) {
         batches.push(pending.slice(i, i + 10));
@@ -3285,13 +3455,14 @@
     }
 
     function shareWhatsApp() {
-      if (stops.length === 0) {
+      const activeList = getActiveStops();
+      if (activeList.length === 0) {
         showToast('Nenhuma parada na rota para compartilhar.');
         return;
       }
-      const today = new Date().toLocaleDateString('pt-BR');
-      const fin = getFinancialSummary();
-      let text = `🚛 *Transporte Medeiros - Rota do Dia* (${today})\n`;
+      const headerDate = activeDateFilter !== 'all' ? formatDateBR(activeDateFilter) : new Date().toLocaleDateString('pt-BR');
+      const fin = getFinancialSummary(activeList);
+      let text = `🚛 *Transporte Medeiros - Rota do Dia* (${headerDate})\n`;
       if (tripData.driverName) text += `👤 *Motorista:* ${tripData.driverName}\n`;
       if (tripData.vehiclePlate) text += `🚚 *Placa:* ${tripData.vehiclePlate}\n`;
       if (tripData.startKm) text += `🟢 *KM Inicial:* ${formatKmDisplay(tripData.startKm)}\n`;
@@ -3306,12 +3477,13 @@
         text += `💰 *Fretes:* Total ${formatCurrencyBR(fin.total)} | ✅ Recebido: ${formatCurrencyBR(fin.paid)} | ⏳ A Receber: ${formatCurrencyBR(fin.pending)}\n`;
       }
       text += `\n*Sequência de paradas:*\n`;
-      stops.forEach((s, idx) => {
+      activeList.forEach((s, idx) => {
         const status = s.done ? '✅' : `${idx + 1}.`;
         const typeTag = getStopTypeLabel(s.type).toUpperCase();
+        const dateTag = s.routeDate ? ` • 📅 ${formatDateBR(s.routeDate)}` : '';
         const leg = (!s.done && s.legKm != null) ? ` (${s.legKm} km / ~${s.legMin} min)` : '';
         const waCity = s.state && s.state !== 'SP' ? formatCityUF(s.city, s.state) : s.city;
-        text += `\n${status} *${s.name}* [${typeTag}] — ${waCity}${leg}\n`;
+        text += `\n${status} *${s.name}* [${typeTag}${dateTag}] — ${waCity}${leg}\n`;
         if (s.address) text += `   📌 ${s.address}\n`;
         const freightTxt = s.freight > 0 ? formatCurrencyBR(s.freight) : 'A definir';
         const payTxt = s.paid ? `PAGO${s.paidAt ? ' às ' + s.paidAt : ''}` : 'PENDENTE';
@@ -3368,15 +3540,18 @@
     }
 
     async function downloadRoutePDF() {
-      if (stops.length === 0) {
+      const pdfStops = getActiveStops();
+      if (pdfStops.length === 0) {
         showToast('Nenhuma parada na rota para gerar PDF.');
         return;
       }
 
       const now = new Date();
-      const dateStr = now.toLocaleDateString('pt-BR');
+      const dateStr = activeDateFilter !== 'all' ? formatDateBR(activeDateFilter) : now.toLocaleDateString('pt-BR');
       const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      const fileDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const fileDate = activeDateFilter !== 'all'
+        ? activeDateFilter
+        : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const fileName = `transporte-medeiros-rota-${fileDate}.pdf`;
 
       const wmEnabled = settings.pdfWatermarkEnabled !== false;
@@ -3396,8 +3571,8 @@
         const margin = 14;
         const contentW = pageW - margin * 2;
 
-        const doneCount = stops.filter(s => s.done).length;
-        const totalCount = stops.length;
+        const doneCount = pdfStops.filter(s => s.done).length;
+        const totalCount = pdfStops.length;
         const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
         const originLabel = formatOriginLabel();
 
@@ -3494,7 +3669,7 @@
         // 3 Summary KPI boxes (Operational)
         const kpiGap = 4;
         const kpiW = (contentW - kpiGap * 2) / 3;
-        const fin = getFinancialSummary();
+        const fin = getFinancialSummary(pdfStops);
         const kpis = [
           { label: 'PARADAS CONCLUÍDAS', value: `${doneCount} / ${totalCount} (${pct}%)` },
           { label: 'DISTÂNCIA ESTIMADA', value: routeMeta.distKm != null ? `${routeMeta.distKm} km` : 'Não calculada' },
@@ -3556,7 +3731,7 @@
           doc.setFontSize(7.6);
           doc.setTextColor(255, 255, 255);
           doc.text('#', cols.num.x + 2.8, currY + 5.4);
-          doc.text('Cliente / Tipo / Obs.', cols.client.x + 2, currY + 5.4);
+          doc.text('Cliente / Tipo / Data', cols.client.x + 2, currY + 5.4);
           doc.text('Cidade e Endereço', cols.cityAddr.x + 2, currY + 5.4);
           doc.text('Trecho', cols.leg.x + 1.5, currY + 5.4);
           doc.text('Frete / Pagto', cols.freight.x + 1.5, currY + 5.4);
@@ -3567,7 +3742,7 @@
         y = drawTableHeader(y);
 
         // Render rows
-        stops.forEach((s, idx) => {
+        pdfStops.forEach((s, idx) => {
           const isColeta = s.type === 'coleta';
           const typeLabel = getStopTypeLabel(s.type).toUpperCase();
 
@@ -3629,6 +3804,13 @@
           doc.setFontSize(6.2);
           doc.setTextColor(isColeta ? 126 : 3, isColeta ? 34 : 105, isColeta ? 206 : 161);
           doc.text(typeLabel, cols.client.x + 9.75, badgeY + 3.0, { align: 'center' });
+
+          if (s.routeDate) {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(6.6);
+            doc.setTextColor(71, 85, 105);
+            doc.text(`Data: ${formatDateBR(s.routeDate)}`, cols.client.x + 19.2, badgeY + 3.0);
+          }
 
           if (obsLines.length) {
             doc.setFont('helvetica', 'normal');
@@ -3952,11 +4134,13 @@
     }
 
     function openPrintableRouteFallback(dateStr, timeStr, wmDataUrl) {
-      const doneCount = stops.filter(s => s.done).length;
-      const fin = getFinancialSummary();
-      const rows = stops.map((s, idx) => {
+      const printStops = getActiveStops();
+      const doneCount = printStops.filter(s => s.done).length;
+      const fin = getFinancialSummary(printStops);
+      const rows = printStops.map((s, idx) => {
         const isColeta = s.type === 'coleta';
-        const typeBadge = `<span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${isColeta ? '#F3E8FF' : '#E0F2FE'};color:${isColeta ? '#7E22CE' : '#0369A1'};">${getStopTypeLabel(s.type).toUpperCase()}</span>`;
+        const dateBadge = s.routeDate ? ` <span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#F1F5F9;color:#334155;">${escapeHtml(formatDateBR(s.routeDate))}</span>` : '';
+        const typeBadge = `<span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${isColeta ? '#F3E8FF' : '#E0F2FE'};color:${isColeta ? '#7E22CE' : '#0369A1'};">${getStopTypeLabel(s.type).toUpperCase()}</span>${dateBadge}`;
         const freightTxt = s.freight > 0 ? formatCurrencyBR(s.freight) : 'A definir';
         const payBadge = `<span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${s.paid ? '#ECFDF5' : '#FFFBEB'};color:${s.paid ? '#059669' : '#B45309'};">${s.paid ? 'Pago' + (s.paidAt ? ' ' + escapeHtml(s.paidAt) : '') : 'Pendente'}</span>`;
         return `
@@ -3993,7 +4177,7 @@
         <div class="head"><div><h2 style="margin:0;">TRANSPORTE MEDEIROS</h2><small>Relatório de Rota do Dia</small></div><div><strong>${dateStr}</strong> • ${timeStr}</div></div>
         <div class="meta">
           <div class="box"><strong>Partida:</strong><br>${escapeHtml(settings.baseName)}</div>
-          <div class="box"><strong>Entregas:</strong><br>${doneCount}/${stops.length} concluídas</div>
+          <div class="box"><strong>Entregas:</strong><br>${doneCount}/${printStops.length} concluídas</div>
           <div class="box"><strong>Estimativa:</strong><br>${routeMeta.distKm != null ? routeMeta.distKm + ' km' : '--'} • ${routeMeta.durationMin != null ? formatDuration(routeMeta.durationMin) : '--'}</div>
         </div>
         <div class="meta">
@@ -4308,15 +4492,36 @@
       renderTripPanel();
       document.getElementById('originDisplay').textContent = formatOriginLabel();
 
-      const total = stops.length;
-      const doneCount = stops.filter(s => s.done).length;
+      const uniqueDates = Array.from(new Set(stops.map(s => s.routeDate).filter(Boolean))).sort();
+      if (activeDateFilter !== 'all' && !uniqueDates.includes(activeDateFilter)) {
+        activeDateFilter = 'all';
+      }
+      const filterBar = document.getElementById('dateFilterBar');
+      if (filterBar) {
+        if (uniqueDates.length >= 2) {
+          filterBar.style.display = 'flex';
+          const allBtn = `<button type="button" class="date-filter-chip ${activeDateFilter === 'all' ? 'active' : ''}" onclick="setDateFilter('all')">Todas (${stops.length})</button>`;
+          const dateBtns = uniqueDates.map(d => {
+            const cnt = stops.filter(s => s.routeDate === d).length;
+            return `<button type="button" class="date-filter-chip ${activeDateFilter === d ? 'active' : ''}" onclick="setDateFilter('${d}')">${escapeHtml(formatDateChipLabel(d))} (${cnt})</button>`;
+          }).join('');
+          filterBar.innerHTML = `<span class="date-filter-label">📅 Filtrar data:</span>${allBtn}${dateBtns}`;
+        } else {
+          filterBar.style.display = 'none';
+          filterBar.innerHTML = '';
+        }
+      }
+
+      const visibleStops = getActiveStops();
+      const total = visibleStops.length;
+      const doneCount = visibleStops.filter(s => s.done).length;
       const pendingCount = total - doneCount;
 
       document.getElementById('statStops').textContent = `${pendingCount}`;
       document.getElementById('statDist').textContent = routeMeta.distKm != null ? `${routeMeta.distKm} km` : '-- km';
       document.getElementById('statTime').textContent = routeMeta.durationMin != null ? formatDuration(routeMeta.durationMin) : '--';
 
-      const fin = getFinancialSummary();
+      const fin = getFinancialSummary(visibleStops);
       document.getElementById('finTotal').textContent = formatCurrencyBR(fin.total);
       document.getElementById('finPaid').textContent = formatCurrencyBR(fin.paid);
       document.getElementById('finPending').textContent = formatCurrencyBR(fin.pending);
@@ -4364,24 +4569,28 @@
       }
 
       const listEl = document.getElementById('stopList');
-      if (stops.length === 0) {
+      if (visibleStops.length === 0) {
         listEl.innerHTML = `
           <div class="empty-state">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <p>Nenhuma parada na rota de hoje.<br/>Adicione clientes fixos ou um endereço novo.</p>
+            <p>Nenhuma parada na rota.<br/>Adicione clientes fixos ou um endereço novo.</p>
             <button class="btn btn-primary btn-sm" onclick="openAddModal('fixos')">+ Escolher Clientes Fixos</button>
           </div>`;
         return;
       }
 
       let orderNum = 0;
-      listEl.innerHTML = stops.map((s, idx) => {
+      listEl.innerHTML = visibleStops.map((s, visIdx) => {
+        const idx = stops.indexOf(s);
         if (!s.done) orderNum++;
         const badgeLabel = s.done ? '✓' : orderNum;
         const isColeta = s.type === 'coleta';
         const typeChip = isColeta
           ? `<span class="chip chip-coleta">🚛 Coleta</span>`
           : `<span class="chip chip-entrega">📦 Entrega</span>`;
+        const dateChip = s.routeDate
+          ? `<span class="chip chip-date">📅 ${escapeHtml(formatDateBR(s.routeDate))}</span>`
+          : '';
         const hasFreight = (Number(s.freight) || 0) > 0;
         const freightHtml = hasFreight
           ? `<span class="stop-freight-val">Frete: ${formatCurrencyBR(s.freight)}</span>`
@@ -4403,6 +4612,7 @@
                   <span class="stop-name">${escapeHtml(s.name)}</span>
                   <span class="chip">${escapeHtml(s.state && s.state !== 'SP' ? formatCityUF(s.city, s.state) : s.city)}</span>
                   ${typeChip}
+                  ${dateChip}
                 </div>
                 ${s.address ? `<div class="stop-address">${escapeHtml(s.address)}</div>` : ''}
                 ${obsHtml}
@@ -4428,8 +4638,8 @@
               </div>
               <div class="stop-actions-right">
                 <button class="btn-icon" onclick="openEditStopModal('${s.id}')" title="Editar parada / frete">✎</button>
-                <button class="btn-icon" onclick="moveStop(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Subir">↑</button>
-                <button class="btn-icon" onclick="moveStop(${idx}, 1)" ${idx === stops.length - 1 ? 'disabled' : ''} title="Descer">↓</button>
+                <button class="btn-icon" onclick="moveStop(${idx}, -1)" ${visIdx === 0 ? 'disabled' : ''} title="Subir">↑</button>
+                <button class="btn-icon" onclick="moveStop(${idx}, 1)" ${visIdx === visibleStops.length - 1 ? 'disabled' : ''} title="Descer">↓</button>
                 <button class="btn-icon" onclick="removeStop('${s.id}')" title="Remover" style="color:var(--danger);">✕</button>
               </div>
             </div>
@@ -4451,9 +4661,18 @@
     }
 
     function moveStop(idx, delta) {
-      const target = idx + delta;
-      if (target < 0 || target >= stops.length) return;
-      [stops[idx], stops[target]] = [stops[target], stops[idx]];
+      if (activeDateFilter === 'all') {
+        const target = idx + delta;
+        if (target < 0 || target >= stops.length) return;
+        [stops[idx], stops[target]] = [stops[target], stops[idx]];
+      } else {
+        let target = idx + delta;
+        while (target >= 0 && target < stops.length && stops[target].routeDate !== activeDateFilter) {
+          target += delta;
+        }
+        if (target < 0 || target >= stops.length) return;
+        [stops[idx], stops[target]] = [stops[target], stops[idx]];
+      }
       isOptimized = false;
       saveState();
       renderRouteView();
@@ -4469,7 +4688,10 @@
 
     function clearDoneStops() {
       const before = stops.length;
-      stops = stops.filter(x => !x.done);
+      stops = stops.filter(x => {
+        if (activeDateFilter !== 'all' && x.routeDate !== activeDateFilter) return true;
+        return !x.done;
+      });
       if (stops.length === before) {
         showToast('Nenhuma entrega concluída para limpar.');
         return;
@@ -4505,6 +4727,7 @@
         freight: Number(c.freight) || 0,
         paid: false,
         paidAt: null,
+        routeDate: getLocalDateISO(0),
         lat: c.lat,
         lng: c.lng,
         done: false,
@@ -4527,6 +4750,10 @@
       document.getElementById('btnConfirmAddStop').textContent = 'Adicionar à Rota';
       setStopTypeUI('stop', 'entrega');
       setStopPayStatusUI('pendente');
+      const defaultDate = activeDateFilter !== 'all' ? activeDateFilter : getLocalDateISO(0);
+      document.getElementById('inpStopDate').value = defaultDate;
+      const mfDate = document.getElementById('modalFixedDate');
+      if (mfDate) mfDate.value = defaultDate;
       document.getElementById('inpStopCity').value = 'Taquaritinga';
       document.getElementById('inpStopState').value = 'SP';
       document.getElementById('inpStopName').value = '';
@@ -4554,6 +4781,7 @@
       document.getElementById('btnConfirmAddStop').textContent = 'Salvar Alterações';
       setStopTypeUI('stop', s.type || 'entrega');
       setStopPayStatusUI(s.paid ? 'pago' : 'pendente');
+      document.getElementById('inpStopDate').value = normalizeRouteDate(s.routeDate);
       document.getElementById('inpStopCity').value = s.city || '';
       document.getElementById('inpStopState').value = (s.state || 'SP').toUpperCase();
       document.getElementById('inpStopName').value = s.name || '';
@@ -4584,6 +4812,7 @@
     async function addNewStop() {
       const editId = document.getElementById('editStopId').value;
       const type = document.getElementById('inpStopType').value === 'coleta' ? 'coleta' : 'entrega';
+      const routeDate = normalizeRouteDate(document.getElementById('inpStopDate').value);
       let city = document.getElementById('inpStopCity').value.trim();
       let state = (document.getElementById('inpStopState').value || 'SP').toUpperCase();
       const name = document.getElementById('inpStopName').value.trim();
@@ -4636,6 +4865,7 @@
               freight,
               paid: isPaid,
               paidAt,
+              routeDate,
               obs,
               lat,
               lng
@@ -4672,6 +4902,7 @@
             freight,
             paid: isPaid,
             paidAt: isPaid ? nowTime : null,
+            routeDate,
             obs,
             lat,
             lng,
@@ -4745,6 +4976,7 @@
         showToast('Selecione pelo menos um cliente fixo.');
         return;
       }
+      const chosenDate = normalizeRouteDate(document.getElementById('modalFixedDate').value);
       let added = 0;
       modalSelectedFixedIds.forEach(id => {
         const c = clients.find(x => x.id === id);
@@ -4760,6 +4992,7 @@
             freight: Number(c.freight) || 0,
             paid: false,
             paidAt: null,
+            routeDate: chosenDate,
             obs: c.obs,
             lat: c.lat,
             lng: c.lng,
@@ -4787,6 +5020,10 @@
 
       const bulkBar = document.getElementById('bulkAddBar');
       document.getElementById('selectedFixedCount').textContent = selectedFixedIds.size;
+      const bulkDateEl = document.getElementById('bulkFixedDate');
+      if (bulkDateEl && !bulkDateEl.value) {
+        bulkDateEl.value = activeDateFilter !== 'all' ? activeDateFilter : getLocalDateISO(0);
+      }
       bulkBar.style.display = selectedFixedIds.size > 0 ? 'block' : 'none';
 
       const listEl = document.getElementById('clientsList');
@@ -4823,6 +5060,8 @@
     }
 
     function addSelectedFixedToRoute() {
+      const bulkDateEl = document.getElementById('bulkFixedDate');
+      const chosenDate = normalizeRouteDate(bulkDateEl ? bulkDateEl.value : '');
       let count = 0;
       selectedFixedIds.forEach(id => {
         const c = clients.find(x => x.id === id);
@@ -4838,6 +5077,7 @@
             freight: Number(c.freight) || 0,
             paid: false,
             paidAt: null,
+            routeDate: chosenDate,
             obs: c.obs,
             lat: c.lat,
             lng: c.lng,
