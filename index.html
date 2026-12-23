@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Medeiros" />
+  <meta name="app-version" content="14" />
 
   <link rel="manifest" href="./manifest.json" crossorigin="use-credentials" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -27,7 +28,7 @@
       } catch(e) {}
     })();
   </script>
-  <style>
+  <style id="appMainStyle">
     :root {
       --blue-950: #0F172A;
       --blue-900: #1E3A8A;
@@ -312,6 +313,86 @@
       color: var(--blue-900);
     }
     .install-banner.show { display: flex; }
+
+    .update-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      color: var(--success);
+    }
+    .update-banner.show { display: flex; }
+    .update-banner strong { font-size: 0.86rem; display: block; }
+    .update-banner small {
+      display: block;
+      color: var(--text);
+      opacity: 0.85;
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .update-card-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+    .update-card-box.has-update {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .update-ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+      white-space: nowrap;
+    }
+    .update-ver-pill.available {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .update-ver-pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+    .update-actions-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    @media (max-width: 440px) {
+      .update-actions-row { grid-template-columns: 1fr; }
+    }
+    .nav-update-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #10B981;
+      box-shadow: 0 0 0 2px var(--surface);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .nav-update-dot.show { display: inline-block; }
     .install-banner small {
       display: block;
       color: var(--muted);
@@ -1451,7 +1532,7 @@
       <nav class="desktop-nav" aria-label="Navegação principal">
         <button class="active" data-view="rota" onclick="switchView('rota')">Rota do Dia</button>
         <button data-view="fixos" onclick="switchView('fixos')">Clientes Fixos</button>
-        <button data-view="config" onclick="switchView('config')">Configurações</button>
+        <button data-view="config" onclick="switchView('config')">Configurações<span id="deskUpdateDot" class="nav-update-dot" aria-hidden="true"></span></button>
       </nav>
 
       <div class="header-actions">
@@ -1473,6 +1554,17 @@
       <div style="display:flex;gap:6px;flex-shrink:0;">
         <button id="btnInstallBanner" class="btn btn-primary btn-sm" onclick="triggerInstall()">Instalar</button>
         <button class="btn-icon" onclick="dismissInstallBanner()" aria-label="Fechar aviso">✕</button>
+      </div>
+    </div>
+
+    <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+      <div>
+        <strong id="updateBannerTitle">Nova atualização disponível!</strong>
+        <small id="updateBannerText">Uma versão mais recente foi publicada. Atualize sem perder seus dados.</small>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button id="btnUpdateBanner" type="button" class="btn btn-primary btn-sm" onclick="applyAppUpdateNow(false)">Atualizar</button>
+        <button type="button" class="btn-icon" onclick="dismissUpdateBanner()" aria-label="Fechar aviso de atualização">✕</button>
       </div>
     </div>
 
@@ -1711,6 +1803,33 @@
     <section id="view-config" class="view">
       <div class="card">
         <div class="card-header">
+          <h2 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Atualização do Aplicativo
+          </h2>
+          <span id="cfgUpdateBadge" class="update-ver-pill">Versão v14</span>
+        </div>
+
+        <div id="cfgUpdateBox" class="update-card-box">
+          <div style="min-width:0; flex:1;">
+            <strong id="cfgUpdateTitle" style="display:block; font-size:0.86rem; color:var(--blue-950);">Versão instalada: v14</strong>
+            <small id="cfgUpdateSub" style="display:block; font-size:0.76rem; color:var(--muted); margin-top:2px; line-height:1.35;">Toque abaixo para buscar novidades publicadas no GitHub. Seus clientes, rotas e fotos continuam salvos.</small>
+          </div>
+        </div>
+
+        <div class="update-actions-row">
+          <button id="btnCheckUpdate" type="button" class="btn btn-primary" onclick="handleUpdateButtonClick()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Buscar Atualização
+          </button>
+          <button id="btnForceUpdate" type="button" class="btn btn-outline btn-sm" onclick="applyAppUpdateNow(true)" title="Limpa o cache do app e baixa os arquivos mais recentes sem apagar seus dados">
+            Forçar Recarga
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
           <h2 class="card-title">Base da Transportadora</h2>
         </div>
 
@@ -1866,7 +1985,7 @@
     </button>
     <button data-view="config" onclick="switchView('config')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Ajustes
+      <span>Ajustes<span id="botUpdateDot" class="nav-update-dot" aria-hidden="true"></span></span>
     </button>
   </nav>
 
@@ -2100,7 +2219,10 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script id="appMainScript">
+    const APP_VERSION_NUM = '14';
+    const APP_VERSION = 'v14';
+
     const CITIES = {
       'Ribeirão Preto': { lat: -21.1775, lng: -47.8103, uf: 'SP' },
       'Pradópolis':     { lat: -21.3600, lng: -48.0658, uf: 'SP' },
@@ -5287,6 +5409,7 @@
       setScopeStatus('cfg', 'Digite rua + número + cidade ou CEP para detectar automaticamente.');
       renderScopeCityChips('cfg');
       renderWatermarkSettings();
+      renderUpdateStatusUI();
     }
 
     async function saveSettings() {
@@ -5348,11 +5471,299 @@
         .replace(/"/g, '&quot;');
     }
 
+    /* ========= APP UPDATE MANAGER (GITHUB / VERCEL / PWA) ========= */
+    let swRegistrationRef = null;
+    let appUpdateState = {
+      available: false,
+      checking: false,
+      remoteVersion: '',
+      lastCheckedAt: '',
+      dismissedBanner: false,
+      note: ''
+    };
+
+    function computeTextHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function getRunningAppFingerprint() {
+      const styleEl = document.getElementById('appMainStyle');
+      const scriptEl = document.getElementById('appMainScript');
+      if (!styleEl || !scriptEl) return '';
+      const combined = (styleEl.textContent + '\n---TM---\n' + scriptEl.textContent).replace(/\r\n/g, '\n');
+      return computeTextHash(combined);
+    }
+
+    function extractRemoteAppInfo(rawHtml) {
+      const verMatch = rawHtml.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+      const remoteVer = verMatch ? verMatch[1].trim() : '';
+      const styleMatch = rawHtml.match(/<style\s+id=["']appMainStyle["']>([\s\S]*?)<\/style>/i);
+      const scriptMatch = rawHtml.match(/<script\s+id=["']appMainScript["']>([\s\S]*?)<\/script>/i);
+      let remoteHash = '';
+      if (styleMatch && scriptMatch) {
+        const combined = (styleMatch[1] + '\n---TM---\n' + scriptMatch[1]).replace(/\r\n/g, '\n');
+        remoteHash = computeTextHash(combined);
+      }
+      return { remoteVer, remoteHash };
+    }
+
+    function renderUpdateStatusUI() {
+      const badge = document.getElementById('cfgUpdateBadge');
+      const box = document.getElementById('cfgUpdateBox');
+      const title = document.getElementById('cfgUpdateTitle');
+      const sub = document.getElementById('cfgUpdateSub');
+      const btn = document.getElementById('btnCheckUpdate');
+      const banner = document.getElementById('updateBanner');
+      const bannerTitle = document.getElementById('updateBannerTitle');
+      const bannerText = document.getElementById('updateBannerText');
+      const deskDot = document.getElementById('deskUpdateDot');
+      const botDot = document.getElementById('botUpdateDot');
+
+      if (deskDot) deskDot.classList.toggle('show', appUpdateState.available);
+      if (botDot) botDot.classList.toggle('show', appUpdateState.available);
+
+      if (banner) {
+        const showBanner = appUpdateState.available && !appUpdateState.dismissedBanner;
+        banner.classList.toggle('show', showBanner);
+        if (showBanner) {
+          const verTxt = appUpdateState.remoteVersion && appUpdateState.remoteVersion !== APP_VERSION_NUM
+            ? ` (v${appUpdateState.remoteVersion})`
+            : '';
+          if (bannerTitle) bannerTitle.textContent = `Nova atualização disponível${verTxt}!`;
+          if (bannerText) bannerText.textContent = 'Uma versão mais recente foi publicada. Toque em Atualizar — seus dados continuam salvos.';
+        }
+      }
+
+      if (!badge || !box || !title || !sub || !btn) return;
+
+      box.classList.toggle('has-update', appUpdateState.available);
+      if (appUpdateState.checking) {
+        badge.className = 'update-ver-pill';
+        badge.textContent = 'Verificando...';
+        title.textContent = `Versão instalada: ${APP_VERSION}`;
+        sub.textContent = 'Consultando o servidor para verificar se há uma nova versão...';
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Verificando...`;
+        return;
+      }
+
+      btn.disabled = false;
+      if (appUpdateState.available) {
+        const nextLabel = appUpdateState.remoteVersion && appUpdateState.remoteVersion !== APP_VERSION_NUM
+          ? `v${appUpdateState.remoteVersion}`
+          : 'Nova versão';
+        badge.className = 'update-ver-pill available';
+        badge.textContent = `Disponível: ${nextLabel}`;
+        title.textContent = `Nova atualização pronta (${nextLabel})`;
+        sub.textContent = 'Toque em "Instalar Atualização Agora" para carregar a versão mais recente sem perder nenhum dado.';
+        btn.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Instalar Atualização Agora`;
+      } else {
+        badge.className = 'update-ver-pill';
+        badge.textContent = appUpdateState.lastCheckedAt ? `Atualizado (${APP_VERSION})` : `Versão ${APP_VERSION}`;
+        title.textContent = `Versão instalada: ${APP_VERSION}`;
+        if (appUpdateState.note) {
+          sub.textContent = appUpdateState.note;
+        } else if (appUpdateState.lastCheckedAt) {
+          sub.textContent = `Você já está na versão mais recente (verificado às ${appUpdateState.lastCheckedAt}). Seus clientes, rotas e fotos continuam salvos.`;
+        } else {
+          sub.textContent = 'Toque abaixo para buscar novidades publicadas no GitHub. Seus clientes, rotas e fotos continuam salvos.';
+        }
+        btn.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Buscar Atualização`;
+      }
+    }
+
+    function dismissUpdateBanner() {
+      appUpdateState.dismissedBanner = true;
+      renderUpdateStatusUI();
+    }
+
+    async function checkForAppUpdate(silent = true) {
+      if (appUpdateState.checking) return appUpdateState.available;
+      if (!navigator.onLine) {
+        if (!silent) {
+          appUpdateState.note = 'Sem conexão com a internet. Conecte-se para verificar atualizações.';
+          renderUpdateStatusUI();
+          showToast('Sem internet para verificar atualizações.');
+        }
+        return false;
+      }
+
+      appUpdateState.checking = true;
+      appUpdateState.note = '';
+      if (!silent) renderUpdateStatusUI();
+
+      let foundUpdate = false;
+      try {
+        // 1. Check Service Worker update
+        if ('serviceWorker' in navigator) {
+          const reg = swRegistrationRef || await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            swRegistrationRef = reg;
+            try { await reg.update(); } catch (e) {}
+            if (reg.waiting) foundUpdate = true;
+          }
+        }
+
+        // 2. Fetch fresh index.html bypassing HTTP cache and compare version + code fingerprint
+        if (location.protocol.startsWith('http')) {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 7000);
+          try {
+            const res = await fetch(`./index.html?_tm_chk=${Date.now()}`, {
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            clearTimeout(tid);
+            if (res && res.ok) {
+              const rawHtml = await res.text();
+              const { remoteVer, remoteHash } = extractRemoteAppInfo(rawHtml);
+              const localHash = getRunningAppFingerprint();
+              if (remoteVer) appUpdateState.remoteVersion = remoteVer;
+              if (remoteVer && remoteVer !== APP_VERSION_NUM) {
+                foundUpdate = true;
+              } else if (remoteHash && localHash && remoteHash !== localHash) {
+                foundUpdate = true;
+              }
+            }
+          } catch (e) {
+            clearTimeout(tid);
+            if (!silent && !foundUpdate) {
+              appUpdateState.note = 'Não foi possível consultar o servidor agora. Tente novamente em instantes.';
+            }
+          }
+        }
+
+        appUpdateState.lastCheckedAt = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        if (foundUpdate) {
+          appUpdateState.available = true;
+          appUpdateState.dismissedBanner = false;
+        }
+      } finally {
+        appUpdateState.checking = false;
+        renderUpdateStatusUI();
+      }
+      return appUpdateState.available;
+    }
+
+    async function handleUpdateButtonClick() {
+      if (appUpdateState.available) {
+        await applyAppUpdateNow(false);
+        return;
+      }
+      const hasUpdate = await checkForAppUpdate(false);
+      if (hasUpdate) {
+        showToast('Nova versão encontrada! Instalando...');
+        setTimeout(() => applyAppUpdateNow(false), 350);
+      } else if (!appUpdateState.note) {
+        showToast(`Você já está na versão mais recente (${APP_VERSION})!`);
+      }
+    }
+
+    async function applyAppUpdateNow(isForced = false) {
+      if (!navigator.onLine) {
+        showToast('Sem conexão com a internet para baixar a atualização.');
+        return;
+      }
+
+      const btnMain = document.getElementById('btnCheckUpdate');
+      const btnForce = document.getElementById('btnForceUpdate');
+      const btnBanner = document.getElementById('btnUpdateBanner');
+      if (btnMain) { btnMain.disabled = true; btnMain.innerHTML = `<span class="spinner"></span> Atualizando...`; }
+      if (btnForce) btnForce.disabled = true;
+      if (btnBanner) { btnBanner.disabled = true; btnBanner.textContent = 'Atualizando...'; }
+
+      showToast(isForced ? 'Limpando cache e recarregando versão mais recente...' : 'Baixando atualização mais recente...');
+
+      try {
+        // Preserve ALL localStorage data (clientes fixos, rotas, fotos, configurações)!
+        try { sessionStorage.setItem('tm_just_updated', '1'); } catch (e) {}
+
+        // 1. Clear all Cache Storage entries so old HTML/assets cannot be served
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+
+        // 2. Unregister existing Service Workers so the fresh load registers the latest sw.js
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+      } catch (e) {}
+
+      // 3. Reload cleanly from network with cache-busting parameter
+      if (location.protocol.startsWith('http')) {
+        const cleanUrl = `${location.origin}${location.pathname}`;
+        window.location.replace(`${cleanUrl}?_tm_upd=${Date.now()}`);
+      } else {
+        window.location.reload();
+      }
+    }
+
+    // Clean up cache-busting query string and notify user after update completes
+    (function handlePostUpdateReload() {
+      try {
+        const url = new URL(window.location.href);
+        const hadParam = url.searchParams.has('_tm_upd');
+        if (hadParam) {
+          url.searchParams.delete('_tm_upd');
+          const clean = url.pathname + (url.search ? url.search : '') + (url.hash || '');
+          window.history.replaceState(null, '', clean);
+        }
+        if (sessionStorage.getItem('tm_just_updated') === '1') {
+          sessionStorage.removeItem('tm_just_updated');
+          setTimeout(() => showToast(`Aplicativo atualizado! Versão atual: ${APP_VERSION}`), 500);
+        }
+      } catch (e) {}
+    })();
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+          swRegistrationRef = reg;
+          if (reg.waiting) {
+            appUpdateState.available = true;
+            renderUpdateStatusUI();
+          }
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                appUpdateState.available = true;
+                appUpdateState.dismissedBanner = false;
+                renderUpdateStatusUI();
+              }
+            });
+          });
+        }).catch(() => {});
+
+        // Gentle automatic background check 2.5s after app opens
+        setTimeout(() => { checkForAppUpdate(true); }, 2500);
+      });
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(() => { checkForAppUpdate(true); }, 2500);
       });
     }
+
+    // Re-check gently when user brings the app back to foreground after > 3 min
+    let lastVisibilityCheck = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastVisibilityCheck > 180000) {
+        lastVisibilityCheck = Date.now();
+        checkForAppUpdate(true);
+      }
+    });
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
