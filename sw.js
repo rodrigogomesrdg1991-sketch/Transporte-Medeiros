@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transporte-medeiros-v14';
+const CACHE_NAME = 'transporte-medeiros-v15';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +11,9 @@ const APP_SHELL = [
 ];
 
 const EXTERNAL_CACHEABLE = [
-  'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+  'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -66,7 +68,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept external API calls (Photon, Nominatim, OSRM, ViaCEP, BrasilAPI, etc.)
+  // Never intercept external API calls or OSM map tiles (Photon, Nominatim, OSRM, ViaCEP, BrasilAPI, OSM tiles)
   const isSameOrigin = url.origin === self.location.origin;
   const isJsDelivr = url.hostname.includes('cdn.jsdelivr.net');
   if (!isSameOrigin && !isJsDelivr) {
