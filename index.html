@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Medeiros" />
-  <meta name="app-version" content="14" />
+  <meta name="app-version" content="15" />
 
   <link rel="manifest" href="./manifest.json" crossorigin="use-credentials" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -459,7 +459,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-top: 12px;
     }
@@ -1504,7 +1504,286 @@
       .action-row .btn-compact { padding: 11px 13px; font-size: 0.86rem; gap: 7px; }
       .toast { bottom: 26px; }
     }
+
+    /* ========= V15 STYLES: WAZE, PHONE, PRIORITY, MAP, EXPENSES, POD, HISTORY ========= */
+    .btn-waze {
+      background: #0EA5E9;
+      color: #fff;
+      border-color: #0284C7;
+    }
+    .btn-waze:hover { background: #0284C7; }
+    .btn-call {
+      background: var(--surface);
+      color: var(--blue-700);
+      border-color: var(--blue-100);
+    }
+    .btn-wa-soft {
+      background: rgba(37, 211, 102, 0.14);
+      color: #15803D;
+      border-color: rgba(37, 211, 102, 0.35);
+    }
+    [data-theme="dark"] .btn-wa-soft {
+      background: rgba(37, 211, 102, 0.18);
+      color: #4ADE80;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+    .chip-prio-first {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #FCD34D;
+    }
+    [data-theme="dark"] .chip-prio-first {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+    .chip-prio-last {
+      background: #F1F5F9;
+      color: #475569;
+      border-color: #CBD5E1;
+    }
+    [data-theme="dark"] .chip-prio-last {
+      background: #1E293B;
+      color: #CBD5E1;
+      border-color: #334155;
+    }
+    .chip-deadline {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border-color: #FCA5A5;
+    }
+    [data-theme="dark"] .chip-deadline {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+    .chip-pod {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+      cursor: pointer;
+    }
+
+    .net-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .finance-item.fin-expense {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .finance-item.fin-expense .finance-label,
+    .finance-item.fin-expense .finance-val { color: var(--danger); }
+    .finance-item.fin-net {
+      background: var(--blue-50);
+      border-color: var(--blue-100);
+    }
+    .finance-item.fin-net .finance-label,
+    .finance-item.fin-net .finance-val { color: var(--blue-700); }
+
+    .stop-contact-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .seg-control-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .seg-control-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 420px) {
+      .seg-control-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .seg-btn.active-blue {
+      background: var(--blue-600);
+      color: #fff;
+      border-color: var(--blue-600);
+    }
+    .seg-btn.active-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    /* Route Map Preview */
+    .map-preview-panel {
+      display: none;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .map-preview-panel.open { display: block; }
+    #routeMapLeaflet {
+      width: 100%;
+      height: 290px;
+      z-index: 1;
+    }
+    #routeMapCanvas {
+      display: none;
+      width: 100%;
+      height: 270px;
+      background: var(--bg);
+    }
+    .map-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 11px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .tm-map-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+    }
+    .tm-map-pin.pin-base { background: #0F172A; font-size: 13px; }
+    .tm-map-pin.pin-entrega { background: #2563EB; }
+    .tm-map-pin.pin-coleta { background: #9333EA; }
+    .tm-map-pin.pin-done { background: #059669; }
+
+    /* Expenses List */
+    .expense-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      margin-bottom: 8px;
+    }
+    .expense-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .expense-thumb {
+      width: 42px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    /* Signature Canvas (POD) */
+    .sig-box {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      overflow: hidden;
+      touch-action: none;
+      position: relative;
+    }
+    #podSigCanvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .sig-hint {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      color: #94A3B8;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* History View */
+    .period-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .hist-pay-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+    @media (max-width: 520px) {
+      .hist-pay-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .hist-pay-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      font-size: 0.74rem;
+    }
+    .hist-pay-pill span { display: block; color: var(--muted); font-weight: 700; font-size: 0.68rem; }
+    .hist-pay-pill strong { display: block; color: var(--blue-950); font-size: 0.86rem; margin-top: 1px; }
+    .hist-day-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hist-day-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .hist-day-stops {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .hist-day-stops.open { display: block; }
+    .pending-hist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
@@ -1531,6 +1810,7 @@
 
       <nav class="desktop-nav" aria-label="Navegação principal">
         <button class="active" data-view="rota" onclick="switchView('rota')">Rota do Dia</button>
+        <button data-view="historico" onclick="switchView('historico')">Histórico</button>
         <button data-view="fixos" onclick="switchView('fixos')">Clientes Fixos</button>
         <button data-view="config" onclick="switchView('config')">Configurações<span id="deskUpdateDot" class="nav-update-dot" aria-hidden="true"></span></button>
       </nav>
@@ -1615,6 +1895,17 @@
           </div>
         </div>
 
+        <div id="netGrid" class="net-grid" aria-label="Despesas e lucro líquido do dia">
+          <div class="finance-item fin-expense">
+            <div class="finance-label">Despesas</div>
+            <div id="finExpenses" class="finance-val">R$ 0,00</div>
+          </div>
+          <div class="finance-item fin-net">
+            <div class="finance-label">Lucro Líquido</div>
+            <div id="finNetProfit" class="finance-val">R$ 0,00</div>
+          </div>
+        </div>
+
         <div class="progress-wrap">
           <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
           <div id="progressText" class="progress-text">0/0 concluídas</div>
@@ -1640,11 +1931,26 @@
         </div>
 
         <div id="fullMapsArea" style="margin-top:11px; display:none;">
-          <button id="btnFullMaps" class="btn btn-outline btn-maps-full" onclick="openFullRouteMaps(0)">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            Abrir Rota Completa no Google Maps
-          </button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnFullMaps" class="btn btn-outline btn-maps-full" style="flex:1; width:auto;" onclick="openFullRouteMaps(0)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              Rota Completa no Maps
+            </button>
+            <button id="btnToggleMapPreview" type="button" class="btn btn-secondary" onclick="toggleMapPreview()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              Ver Mapa
+            </button>
+          </div>
           <div id="mapsBatchContainer" class="maps-batches"></div>
+        </div>
+
+        <div id="mapPreviewPanel" class="map-preview-panel">
+          <div id="routeMapLeaflet"></div>
+          <canvas id="routeMapCanvas"></canvas>
+          <div class="map-legend">
+            <span>🏢 Base &nbsp;•&nbsp; 🔵 Entrega &nbsp;•&nbsp; 🟣 Coleta &nbsp;•&nbsp; 🟢 Concluída</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshRouteMap(true)">Centralizar</button>
+          </div>
         </div>
       </div>
 
@@ -1759,13 +2065,78 @@
         </div>
       </div>
 
+      <!-- Despesas da Viagem (Lucro Líquido) -->
+      <div class="card">
+        <div class="trip-summary-bar" onclick="toggleExpensePanel()">
+          <div style="min-width:0; flex:1;">
+            <h2 class="card-title" style="margin:0;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Despesas da Viagem (Lucro)
+            </h2>
+            <div id="expenseSummaryChips" class="trip-summary-meta"></div>
+          </div>
+          <button id="btnToggleExpense" type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); toggleExpensePanel()">
+            Lançar Gasto
+          </button>
+        </div>
+
+        <div id="expensePanel" class="trip-panel">
+          <div class="field-row-2">
+            <div class="field">
+              <label for="inpExpCat">Categoria</label>
+              <select id="inpExpCat">
+                <option value="Combustível">⛽ Combustível</option>
+                <option value="Pedágio">🛣️ Pedágio</option>
+                <option value="Chapa / Ajudante">💪 Chapa / Ajudante</option>
+                <option value="Alimentação">🍽️ Alimentação</option>
+                <option value="Manutenção">🔧 Manutenção</option>
+                <option value="Outros">🧾 Outros</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inpExpAmount">Valor (R$)</label>
+              <input id="inpExpAmount" type="text" inputmode="decimal" placeholder="Ex.: 120,00" onblur="formatMoneyInputEl(this)" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inpExpDesc">Descrição + Foto do Recibo (opcional)</label>
+            <div class="input-photo-row">
+              <input id="inpExpDesc" type="text" placeholder="Ex.: Diesel Posto Graal / Pedágio SP-333" />
+              <button type="button" class="btn-cam" onclick="document.getElementById('fileExpCam').click()" title="Tirar foto do recibo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Recibo
+              </button>
+              <button type="button" class="btn-cam btn-cam-gal" onclick="document.getElementById('fileExpGal').click()" title="Escolher recibo na galeria">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </button>
+            </div>
+            <input id="fileExpCam" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePendingExpensePhoto(this)" />
+            <input id="fileExpGal" type="file" accept="image/*" style="display:none;" onchange="handlePendingExpensePhoto(this)" />
+            <div id="previewExpPending" class="photo-preview-card">
+              <img id="imgExpPending" class="photo-thumb" alt="Foto do recibo" />
+              <div class="photo-preview-info">
+                <strong>Recibo pronto para anexar</strong>
+                <small>Será salvo junto com esta despesa</small>
+              </div>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearPendingExpensePhoto()">Remover</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%; margin-bottom:12px;" onclick="addExpense()">
+            + Adicionar Despesa
+          </button>
+
+          <div id="expensesList"></div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">
             Sequência de Entregas
             <span id="optBadge" class="opt-status">Não otimizada</span>
           </h2>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="archiveCurrentDay()" title="Salva esta rota no Histórico mensal e limpa para o próximo dia">Encerrar Dia</button>
             <button class="btn btn-outline btn-sm" onclick="clearDoneStops()">Limpar feitas</button>
           </div>
         </div>
@@ -1775,6 +2146,69 @@
         <div id="stopList" class="stop-list"></div>
       </div>
 
+    </section>
+
+    <section id="view-historico" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Resumo Financeiro
+          </h2>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="archiveCurrentDay()">+ Arquivar Hoje</button>
+        </div>
+
+        <div id="histPeriodPills" class="period-pills">
+          <button type="button" class="date-filter-chip active" data-hperiod="month" onclick="setHistoryPeriod('month')">Este Mês</button>
+          <button type="button" class="date-filter-chip" data-hperiod="week" onclick="setHistoryPeriod('week')">Últimos 7 dias</button>
+          <button type="button" class="date-filter-chip" data-hperiod="prevMonth" onclick="setHistoryPeriod('prevMonth')">Mês Passado</button>
+          <button type="button" class="date-filter-chip" data-hperiod="all" onclick="setHistoryPeriod('all')">Tudo</button>
+        </div>
+
+        <div class="finance-grid">
+          <div class="finance-item">
+            <div class="finance-label">Total Fretes</div>
+            <div id="histTotalFreight" class="finance-val">R$ 0,00</div>
+          </div>
+          <div class="finance-item fin-expense">
+            <div class="finance-label">Despesas</div>
+            <div id="histTotalExpenses" class="finance-val">R$ 0,00</div>
+          </div>
+          <div class="finance-item fin-net">
+            <div class="finance-label">Lucro Líquido</div>
+            <div id="histNetProfit" class="finance-val">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="net-grid">
+          <div class="finance-item fin-paid">
+            <div class="finance-label">Recebido (Pago)</div>
+            <div id="histTotalPaid" class="finance-val">R$ 0,00</div>
+          </div>
+          <div class="finance-item fin-pending">
+            <div class="finance-label">A Receber</div>
+            <div id="histTotalPending" class="finance-val">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div id="histPayBreakdown" class="hist-pay-grid"></div>
+      </div>
+
+      <div id="histPendingCard" class="card" style="display:none;">
+        <div class="card-header">
+          <h2 class="card-title">⏳ Fretes a Receber (Dias Anteriores)</h2>
+          <span id="histPendingCount" class="chip chip-pay-pending">0</span>
+        </div>
+        <div id="histPendingList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Dias Arquivados</h2>
+          <span id="histDaysCount" class="chip">0 dias</span>
+        </div>
+        <div id="histDaysList"></div>
+      </div>
     </section>
 
     <section id="view-fixos" class="view">
@@ -1807,12 +2241,12 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             Atualização do Aplicativo
           </h2>
-          <span id="cfgUpdateBadge" class="update-ver-pill">Versão v14</span>
+          <span id="cfgUpdateBadge" class="update-ver-pill">Versão v15</span>
         </div>
 
         <div id="cfgUpdateBox" class="update-card-box">
           <div style="min-width:0; flex:1;">
-            <strong id="cfgUpdateTitle" style="display:block; font-size:0.86rem; color:var(--blue-950);">Versão instalada: v14</strong>
+            <strong id="cfgUpdateTitle" style="display:block; font-size:0.86rem; color:var(--blue-950);">Versão instalada: v15</strong>
             <small id="cfgUpdateSub" style="display:block; font-size:0.76rem; color:var(--muted); margin-top:2px; line-height:1.35;">Toque abaixo para buscar novidades publicadas no GitHub. Seus clientes, rotas e fotos continuam salvos.</small>
           </div>
         </div>
@@ -1960,14 +2394,31 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">Dados e Manutenção</h2>
+          <h2 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Backup e Restauração
+          </h2>
         </div>
         <p style="margin:0 0 12px; font-size:0.84rem; color:var(--muted);">
-          Todos os clientes fixos, rotas do dia e preferências ficam salvos localmente neste aparelho.
+          Exporte todos os seus Clientes Fixos, Rota do Dia, Despesas, Histórico e Marca d'água para um arquivo seguro (.json) e restaure quando trocar de celular.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-outline btn-sm" onclick="loadDemoRoute()">Carregar Rota de Teste</button>
-          <button class="btn btn-danger-soft btn-sm" onclick="clearAllStops()">Zerar Rota do Dia</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportAppBackup()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar Backup (.json)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('fileImportBackup').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Restaurar Backup
+          </button>
+          <input id="fileImportBackup" type="file" accept=".json,application/json" style="display:none;" onchange="importAppBackup(this)" />
+        </div>
+        <div style="border-top:1px dashed var(--border); padding-top:12px;">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--muted); margin-bottom:8px;">Manutenção</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="loadDemoRoute()">Carregar Rota de Teste</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="clearAllStops()">Zerar Rota do Dia</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1978,6 +2429,10 @@
     <button class="active" data-view="rota" onclick="switchView('rota')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
       Rota
+    </button>
+    <button data-view="historico" onclick="switchView('historico')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Histórico
     </button>
     <button data-view="fixos" onclick="switchView('fixos')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -2020,9 +2475,15 @@
             <button type="button" class="btn-date-quick" onclick="setStopDateOffset(1)">Amanhã</button>
           </div>
         </div>
-        <div class="field">
-          <label for="inpStopName">Nome do Cliente / Local</label>
-          <input id="inpStopName" type="text" placeholder="Ex.: Depósito Central / Mercado Silva" />
+        <div class="field-row-2">
+          <div class="field">
+            <label for="inpStopName">Nome do Cliente / Local</label>
+            <input id="inpStopName" type="text" placeholder="Ex.: Depósito Central / Mercado Silva" />
+          </div>
+          <div class="field">
+            <label for="inpStopPhone">Telefone / WhatsApp</label>
+            <input id="inpStopPhone" type="text" inputmode="tel" placeholder="Ex.: (16) 99999-9999" oninput="formatPhoneInputEl(this)" />
+          </div>
         </div>
         <div class="field addr-lookup-wrap">
           <label for="inpStopAddress">Endereço ou CEP (puxa cidade e estado)</label>
@@ -2093,6 +2554,31 @@
           </div>
         </div>
         <div class="field">
+          <label>Forma de Pagamento</label>
+          <input type="hidden" id="inpStopPayMethod" value="" />
+          <div class="seg-control-4">
+            <button type="button" id="btnStopPmPix" class="seg-btn" onclick="setStopPayMethodUI('pix')">PIX</button>
+            <button type="button" id="btnStopPmDinheiro" class="seg-btn" onclick="setStopPayMethodUI('dinheiro')">Dinheiro</button>
+            <button type="button" id="btnStopPmCartao" class="seg-btn" onclick="setStopPayMethodUI('cartao')">Cartão</button>
+            <button type="button" id="btnStopPmFaturado" class="seg-btn" onclick="setStopPayMethodUI('faturado')">Faturado</button>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label>Prioridade na Rota</label>
+            <input type="hidden" id="inpStopPriority" value="normal" />
+            <div class="seg-control-3">
+              <button type="button" id="btnPrioNormal" class="seg-btn active-blue" onclick="setStopPriorityUI('normal')">Normal</button>
+              <button type="button" id="btnPrioFirst" class="seg-btn" onclick="setStopPriorityUI('first')">⬆️ 1ª</button>
+              <button type="button" id="btnPrioLast" class="seg-btn" onclick="setStopPriorityUI('last')">⬇️ Últ.</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inpStopDeadline">Horário Limite (opcional)</label>
+            <input id="inpStopDeadline" type="text" placeholder="Ex.: até 11h / 14:30" />
+          </div>
+        </div>
+        <div class="field">
           <label for="inpStopObs">Observação (opcional)</label>
           <input id="inpStopObs" type="text" placeholder="Ex.: Descarregar até 15h / falar com João" />
         </div>
@@ -2126,9 +2612,15 @@
         <button class="btn-icon" onclick="closeClientModal()" aria-label="Fechar">✕</button>
       </div>
       <input type="hidden" id="editClientId" />
-      <div class="field">
-        <label for="cliName">Nome do Cliente</label>
-        <input id="cliName" type="text" placeholder="Ex.: Distribuidora São José" />
+      <div class="field-row-2">
+        <div class="field">
+          <label for="cliName">Nome do Cliente</label>
+          <input id="cliName" type="text" placeholder="Ex.: Distribuidora São José" />
+        </div>
+        <div class="field">
+          <label for="cliPhone">Telefone / WhatsApp</label>
+          <input id="cliPhone" type="text" inputmode="tel" placeholder="Ex.: (16) 99999-9999" oninput="formatPhoneInputEl(this)" />
+        </div>
       </div>
       <div class="field addr-lookup-wrap">
         <label for="cliAddress">Endereço ou CEP (puxa cidade e estado)</label>
@@ -2206,6 +2698,94 @@
     </div>
   </div>
 
+  <!-- Modal de Pagamento / Forma de Pagamento -->
+  <div id="payModal" class="modal-backdrop" onclick="if(event.target===this) closePayModal()">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3 id="payModalTitle">Registrar Pagamento</h3>
+        <button class="btn-icon" onclick="closePayModal()" aria-label="Fechar">✕</button>
+      </div>
+      <input type="hidden" id="payModalStopId" />
+      <input type="hidden" id="payModalHistId" />
+      <div id="payModalSubtitle" style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;"></div>
+      <div class="field">
+        <label for="payModalFreight">Valor do Frete (R$)</label>
+        <input id="payModalFreight" type="text" inputmode="decimal" placeholder="Ex.: 150,00" onblur="formatMoneyInputEl(this)" />
+      </div>
+      <div class="field">
+        <label>Forma de Pagamento</label>
+        <input type="hidden" id="payModalMethod" value="pix" />
+        <div class="seg-control-4">
+          <button type="button" id="btnPmPix" class="seg-btn active-blue" onclick="setPayModalMethodUI('pix')">PIX</button>
+          <button type="button" id="btnPmDinheiro" class="seg-btn" onclick="setPayModalMethodUI('dinheiro')">Dinheiro</button>
+          <button type="button" id="btnPmCartao" class="seg-btn" onclick="setPayModalMethodUI('cartao')">Cartão</button>
+          <button type="button" id="btnPmFaturado" class="seg-btn" onclick="setPayModalMethodUI('faturado')">Faturado</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="confirmPayModal(true)">✓ Confirmar como Pago</button>
+        <button id="btnPayModalRevert" type="button" class="btn btn-outline btn-sm" style="width:100%; display:none;" onclick="confirmPayModal(false)">Voltar para Pendente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Comprovante de Entrega (Canhoto / Assinatura Digital) -->
+  <div id="podModal" class="modal-backdrop" onclick="if(event.target===this) closePodModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="podModalTitle">Comprovante de Entrega</h3>
+        <button class="btn-icon" onclick="closePodModal()" aria-label="Fechar">✕</button>
+      </div>
+      <input type="hidden" id="podStopId" />
+      <div id="podStopLabel" style="font-size:0.84rem; font-weight:700; color:var(--blue-900); margin-bottom:12px;"></div>
+
+      <div class="field">
+        <label for="podReceiverName">Nome de quem recebeu (opcional)</label>
+        <input id="podReceiverName" type="text" placeholder="Ex.: Maria / João (Portaria)" />
+      </div>
+
+      <div class="field">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <label style="margin:0;">Assinatura na tela (dedo ou mouse)</label>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.74rem;" onclick="clearPodSignature()">Limpar</button>
+        </div>
+        <div class="sig-box">
+          <canvas id="podSigCanvas"></canvas>
+          <div id="podSigHint" class="sig-hint">Assine aqui</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Foto do Canhoto / Mercadoria (opcional)</label>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="document.getElementById('filePodCam').click()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Tirar Foto do Canhoto
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('filePodGal').click()">Galeria</button>
+        </div>
+        <input id="filePodCam" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePodPhotoUpload(this)" />
+        <input id="filePodGal" type="file" accept="image/*" style="display:none;" onchange="handlePodPhotoUpload(this)" />
+        <div id="previewPodPhoto" class="photo-preview-card">
+          <img id="imgPodPhoto" class="photo-thumb" alt="Foto do canhoto" onclick="openPodPhotoLightbox()" />
+          <div class="photo-preview-info">
+            <strong>Foto do canhoto anexada</strong>
+            <small>Toque na imagem para ampliar</small>
+          </div>
+          <button type="button" class="btn btn-danger-soft btn-sm" onclick="removePodPhoto()">Remover</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="savePodAndComplete(false)">✓ Salvar Comprovante e Concluir</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btnPodQuickComplete" type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="savePodAndComplete(true)">Concluir Rápido (sem comprovante)</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="sendPodWhatsApp()">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="lightboxModal" class="modal-backdrop" onclick="if(event.target===this) closeLightbox()">
     <div class="modal" style="max-width:600px;">
       <div class="modal-head">
@@ -2220,8 +2800,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script id="appMainScript">
-    const APP_VERSION_NUM = '14';
-    const APP_VERSION = 'v14';
+    const APP_VERSION_NUM = '15';
+    const APP_VERSION = 'v15';
 
     const CITIES = {
       'Ribeirão Preto': { lat: -21.1775, lng: -47.8103, uf: 'SP' },
@@ -2277,6 +2857,8 @@
       clients: 'tm_clients_v1',
       settings: 'tm_settings_v1',
       trip: 'tm_trip_v1',
+      expenses: 'tm_expenses_v1',
+      history: 'tm_history_v1',
       customWatermark: 'tm_watermark_v1',
       theme: 'tm_theme_v1'
     };
@@ -2326,7 +2908,18 @@
     let tripData = { ...DEFAULT_TRIP, ...loadJSON(STORAGE_KEYS.trip, DEFAULT_TRIP) };
     if (!tripData.driverName && settings.driverName) tripData.driverName = settings.driverName;
     if (!tripData.vehiclePlate && settings.vehiclePlate) tripData.vehiclePlate = settings.vehiclePlate;
+    let expenses = loadJSON(STORAGE_KEYS.expenses, []);
+    if (!Array.isArray(expenses)) expenses = [];
+    let routeHistory = loadJSON(STORAGE_KEYS.history, []);
+    if (!Array.isArray(routeHistory)) routeHistory = [];
     let tripPanelOpen = false;
+    let expensePanelOpen = false;
+    let pendingExpensePhoto = null;
+    let mapPreviewOpen = false;
+    let leafletMapInstance = null;
+    let leafletLayerGroup = null;
+    let activeHistoryPeriod = 'month';
+    let expandedHistoryIds = new Set();
     let customWatermark = loadJSON(STORAGE_KEYS.customWatermark, null);
     let isOptimized = false;
     let routeMeta = { distKm: null, durationMin: null, method: '' };
@@ -2411,6 +3004,11 @@
         freight: Number(s.freight) || 0,
         paid: !!s.paid,
         paidAt: s.paidAt || null,
+        payMethod: s.payMethod || '',
+        phone: s.phone || '',
+        priority: s.priority === 'first' || s.priority === 'last' ? s.priority : 'normal',
+        deadline: s.deadline || '',
+        pod: s.pod || null,
         routeDate: normalizeRouteDate(s.routeDate)
       }));
     }
@@ -2477,13 +3075,24 @@
           pendingCount++;
         }
       });
+      const byMethod = { pix: 0, dinheiro: 0, cartao: 0, faturado: 0, outros: 0 };
+      list.forEach(s => {
+        const v = Number(s.freight) || 0;
+        if (s.paid && v > 0) {
+          const pm = s.payMethod || 'outros';
+          if (byMethod[pm] != null) byMethod[pm] += v;
+          else byMethod.outros += v;
+        }
+      });
+      Object.keys(byMethod).forEach(k => { byMethod[k] = Math.round(byMethod[k] * 100) / 100; });
       return {
         total: Math.round(total * 100) / 100,
         paid: Math.round(paid * 100) / 100,
         pending: Math.round(pending * 100) / 100,
         paidCount,
         pendingCount,
-        countWithFreight
+        countWithFreight,
+        byMethod
       };
     }
 
@@ -2507,17 +3116,148 @@
       document.getElementById('btnPayPaid').className = 'seg-btn' + (isPaid ? ' active-paid' : '');
     }
 
-    function toggleStopPaid(id) {
-      const s = stops.find(x => x.id === id);
-      if (!s) return;
-      s.paid = !s.paid;
-      s.paidAt = s.paid
-        ? new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-        : null;
+    const PAY_METHOD_LABELS = {
+      pix: 'PIX',
+      dinheiro: 'Dinheiro',
+      cartao: 'Cartão',
+      faturado: 'Faturado'
+    };
+
+    function getPayMethodLabel(pm) {
+      return PAY_METHOD_LABELS[pm] || '';
+    }
+
+    function formatPhoneBR(val) {
+      const d = String(val || '').replace(/\D/g, '').slice(0, 11);
+      if (!d) return '';
+      if (d.length <= 2) return `(${d}`;
+      if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    }
+
+    function formatPhoneInputEl(el) {
+      el.value = formatPhoneBR(el.value);
+    }
+
+    function getWhatsAppPhoneDigits(phone) {
+      const d = String(phone || '').replace(/\D/g, '');
+      if (!d) return '';
+      if (d.startsWith('55') && d.length >= 12) return d;
+      return '55' + d;
+    }
+
+    function setStopPayMethodUI(pmVal) {
+      const cur = document.getElementById('inpStopPayMethod').value;
+      const next = (cur === pmVal && pmVal !== '') ? '' : (pmVal || '');
+      document.getElementById('inpStopPayMethod').value = next;
+      const map = {
+        pix: 'btnStopPmPix',
+        dinheiro: 'btnStopPmDinheiro',
+        cartao: 'btnStopPmCartao',
+        faturado: 'btnStopPmFaturado'
+      };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.className = 'seg-btn' + (next === k ? ' active-blue' : '');
+      });
+    }
+
+    function applyStopPayMethodDirect(pmVal) {
+      const next = pmVal || '';
+      document.getElementById('inpStopPayMethod').value = next;
+      const map = {
+        pix: 'btnStopPmPix',
+        dinheiro: 'btnStopPmDinheiro',
+        cartao: 'btnStopPmCartao',
+        faturado: 'btnStopPmFaturado'
+      };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.className = 'seg-btn' + (next === k ? ' active-blue' : '');
+      });
+    }
+
+    function setStopPriorityUI(prio) {
+      const p = prio === 'first' || prio === 'last' ? prio : 'normal';
+      document.getElementById('inpStopPriority').value = p;
+      document.getElementById('btnPrioNormal').className = 'seg-btn' + (p === 'normal' ? ' active-blue' : '');
+      document.getElementById('btnPrioFirst').className = 'seg-btn' + (p === 'first' ? ' active-warn' : '');
+      document.getElementById('btnPrioLast').className = 'seg-btn' + (p === 'last' ? ' active-blue' : '');
+    }
+
+    function setPayModalMethodUI(pm) {
+      const val = PAY_METHOD_LABELS[pm] ? pm : 'pix';
+      document.getElementById('payModalMethod').value = val;
+      const map = { pix: 'btnPmPix', dinheiro: 'btnPmDinheiro', cartao: 'btnPmCartao', faturado: 'btnPmFaturado' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.className = 'seg-btn' + (val === k ? ' active-blue' : '');
+      });
+    }
+
+    function toggleStopPaid(id, histId = '') {
+      let targetStop = null;
+      if (histId) {
+        const h = routeHistory.find(x => x.id === histId);
+        if (h && Array.isArray(h.stops)) targetStop = h.stops.find(x => x.id === id);
+      } else {
+        targetStop = stops.find(x => x.id === id);
+      }
+      if (!targetStop) return;
+
+      document.getElementById('payModalStopId').value = id;
+      document.getElementById('payModalHistId').value = histId || '';
+      document.getElementById('payModalTitle').textContent = targetStop.paid ? 'Atualizar Pagamento' : 'Registrar Pagamento';
+      document.getElementById('payModalSubtitle').textContent = `${targetStop.name} — ${targetStop.city || ''}`;
+      document.getElementById('payModalFreight').value = formatCurrencyInput(targetStop.freight);
+      setPayModalMethodUI(targetStop.payMethod || 'pix');
+      document.getElementById('btnPayModalRevert').style.display = targetStop.paid ? 'inline-flex' : 'none';
+      document.getElementById('payModal').classList.add('open');
+    }
+
+    function closePayModal() {
+      document.getElementById('payModal').classList.remove('open');
+    }
+
+    function confirmPayModal(markAsPaid) {
+      const stopId = document.getElementById('payModalStopId').value;
+      const histId = document.getElementById('payModalHistId').value;
+      const freightVal = parseCurrencyBR(document.getElementById('payModalFreight').value);
+      const pmVal = document.getElementById('payModalMethod').value || 'pix';
+      const nowTime = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      if (histId) {
+        const h = routeHistory.find(x => x.id === histId);
+        if (h && Array.isArray(h.stops)) {
+          const s = h.stops.find(x => x.id === stopId);
+          if (s) {
+            if (freightVal > 0) s.freight = freightVal;
+            s.paid = !!markAsPaid;
+            s.paidAt = markAsPaid ? (s.paidAt || nowTime) : null;
+            s.payMethod = markAsPaid ? pmVal : '';
+            recomputeHistoryEntryTotals(h);
+          }
+        }
+        saveState();
+        closePayModal();
+        renderHistoryView();
+        showToast(markAsPaid ? `Recebimento registrado (${getPayMethodLabel(pmVal)})!` : 'Pagamento voltado para Pendente.');
+        return;
+      }
+
+      const s = stops.find(x => x.id === stopId);
+      if (!s) { closePayModal(); return; }
+      if (freightVal > 0) s.freight = freightVal;
+      s.paid = !!markAsPaid;
+      s.paidAt = markAsPaid ? (s.paidAt || nowTime) : null;
+      s.payMethod = markAsPaid ? pmVal : '';
       saveState();
+      closePayModal();
       renderRouteView();
-      if (s.paid) {
-        showToast(s.freight > 0 ? `Frete de ${formatCurrencyBR(s.freight)} marcado como PAGO!` : 'Parada marcada como PAGA!');
+      if (markAsPaid) {
+        const valTxt = s.freight > 0 ? ` de ${formatCurrencyBR(s.freight)}` : '';
+        showToast(`Frete${valTxt} pago via ${getPayMethodLabel(pmVal)}!`);
       } else {
         showToast('Pagamento alterado para PENDENTE.');
       }
@@ -2538,6 +3278,8 @@
         localStorage.setItem(STORAGE_KEYS.clients, JSON.stringify(clients));
         localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
         localStorage.setItem(STORAGE_KEYS.trip, JSON.stringify(tripData));
+        localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
+        localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(routeHistory));
       } catch (e) {
         showToast('Armazenamento cheio. Remova uma foto antiga para liberar espaço.');
       }
@@ -2559,6 +3301,7 @@
         b.classList.toggle('active', b.dataset.view === name);
       });
       if (name === 'fixos') renderClientsView();
+      if (name === 'historico') renderHistoryView();
       if (name === 'config') renderSettingsView();
       if (name === 'rota') renderRouteView();
     }
@@ -3451,9 +4194,58 @@
           methodText = 'Modo offline: estimativa rodoviária calculada localmente.';
         }
 
-        const orderIdx = pending.length <= 11
-          ? solveExactTSP(matrix.durations, settings.returnToBase)
-          : solveHeuristicTSP(matrix.durations, settings.returnToBase);
+        const solveBucket = (startNodeIdx, bucketIndices, returnToZero) => {
+          if (bucketIndices.length === 0) return [];
+          if (bucketIndices.length === 1) return [bucketIndices[0]];
+          const subNodes = [startNodeIdx, ...bucketIndices];
+          const sz = subNodes.length;
+          const subMat = Array.from({ length: sz }, (_, r) =>
+            Array.from({ length: sz }, (_, c) => matrix.durations[subNodes[r]][subNodes[c]])
+          );
+          if (returnToZero && startNodeIdx !== 0) {
+            // Adjust return cost column to point back to origin (node 0)
+            for (let r = 1; r < sz; r++) {
+              subMat[r][0] = matrix.durations[subNodes[r]][0];
+            }
+          }
+          const localOrder = bucketIndices.length <= 11
+            ? solveExactTSP(subMat, returnToZero)
+            : solveHeuristicTSP(subMat, returnToZero);
+          return localOrder.map(li => subNodes[li]);
+        };
+
+        const firstIdx = [];
+        const normalIdx = [];
+        const lastIdx = [];
+        pending.forEach((s, i) => {
+          const node = i + 1;
+          if (s.priority === 'first') firstIdx.push(node);
+          else if (s.priority === 'last') lastIdx.push(node);
+          else normalIdx.push(node);
+        });
+
+        let orderIdx = [];
+        let cursorNode = 0;
+        const hasNormal = normalIdx.length > 0;
+        const hasLast = lastIdx.length > 0;
+
+        if (firstIdx.length > 0) {
+          const fOrd = solveBucket(cursorNode, firstIdx, settings.returnToBase && !hasNormal && !hasLast);
+          orderIdx = orderIdx.concat(fOrd);
+          cursorNode = fOrd[fOrd.length - 1];
+        }
+        if (hasNormal) {
+          const nOrd = solveBucket(cursorNode, normalIdx, settings.returnToBase && !hasLast);
+          orderIdx = orderIdx.concat(nOrd);
+          cursorNode = nOrd[nOrd.length - 1];
+        }
+        if (hasLast) {
+          const lOrd = solveBucket(cursorNode, lastIdx, settings.returnToBase);
+          orderIdx = orderIdx.concat(lOrd);
+        }
+        if (firstIdx.length > 0 || lastIdx.length > 0) {
+          methodText += ' Prioridades (1ª/Última) respeitadas.';
+        }
 
         let totalDistM = 0;
         let totalDurS = 0;
@@ -3531,6 +4323,228 @@
       window.open(url, '_blank', 'noopener');
     }
 
+    function openSingleStopWaze(id) {
+      const s = stops.find(x => x.id === id);
+      if (!s) return;
+      let url;
+      if (isFinite(s.lat) && isFinite(s.lng)) {
+        url = `https://waze.com/ul?ll=${s.lat.toFixed(6)},${s.lng.toFixed(6)}&navigate=yes`;
+      } else {
+        url = `https://waze.com/ul?q=${encodeURIComponent(formatMapsPlace(s))}&navigate=yes`;
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function callStopPhone(id) {
+      const s = stops.find(x => x.id === id);
+      if (!s || !s.phone) return;
+      const digits = String(s.phone).replace(/\D/g, '');
+      if (!digits) return;
+      window.location.href = `tel:${digits}`;
+    }
+
+    function whatsappStopClient(id) {
+      const s = stops.find(x => x.id === id);
+      if (!s) return;
+      const digits = getWhatsAppPhoneDigits(s.phone);
+      const driverTxt = tripData.driverName ? `${tripData.driverName} da Transporte Medeiros` : 'da Transporte Medeiros';
+      const actionTxt = s.type === 'coleta' ? 'coleta' : 'entrega';
+      let msg;
+      if (s.done) {
+        const recTxt = (s.pod && s.pod.receiverName) ? ` (recebido por ${s.pod.receiverName})` : '';
+        const timeTxt = s.doneAt ? ` às ${s.doneAt}` : '';
+        msg = `Olá *${s.name}*! Confirmamos a conclusão da sua ${actionTxt}${timeTxt}${recTxt}. Obrigado pela preferência! — *Transporte Medeiros*`;
+      } else {
+        const etaTxt = s.legMin != null ? ` (previsão ~${s.legMin} min)` : '';
+        msg = `Olá *${s.name}*! Sou ${driverTxt}. Estou a caminho para sua ${actionTxt} em ${s.city || ''}${etaTxt}.`;
+      }
+      const base = digits ? `https://wa.me/${digits}` : `https://wa.me/`;
+      window.open(`${base}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    /* ========= IN-APP ROUTE MAP PREVIEW (LEAFLET + OFFLINE CANVAS FALLBACK) ========= */
+    function toggleMapPreview() {
+      mapPreviewOpen = !mapPreviewOpen;
+      const panel = document.getElementById('mapPreviewPanel');
+      const btn = document.getElementById('btnToggleMapPreview');
+      if (panel) panel.classList.toggle('open', mapPreviewOpen);
+      if (btn) btn.innerHTML = mapPreviewOpen
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Fechar Mapa`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg> Ver Mapa`;
+      if (mapPreviewOpen) {
+        setTimeout(() => refreshRouteMap(true), 60);
+      }
+    }
+
+    function refreshRouteMap(fitBounds = true) {
+      if (!mapPreviewOpen) return;
+      const mapDiv = document.getElementById('routeMapLeaflet');
+      const fallbackCanvas = document.getElementById('routeMapCanvas');
+      if (!mapDiv || !fallbackCanvas) return;
+
+      const visible = getActiveStops().filter(s => isFinite(s.lat) && isFinite(s.lng));
+      const basePt = { lat: settings.baseLat, lng: settings.baseLng, label: formatOriginLabel() };
+
+      if (typeof window.L !== 'undefined' && navigator.onLine) {
+        mapDiv.style.display = 'block';
+        fallbackCanvas.style.display = 'none';
+
+        if (!leafletMapInstance) {
+          leafletMapInstance = window.L.map('routeMapLeaflet', { zoomControl: true });
+          window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(leafletMapInstance);
+          leafletLayerGroup = window.L.layerGroup().addTo(leafletMapInstance);
+        } else {
+          leafletLayerGroup.clearLayers();
+        }
+        leafletMapInstance.invalidateSize();
+
+        const boundsPts = [[basePt.lat, basePt.lng]];
+        const baseIcon = window.L.divIcon({
+          className: '',
+          html: '<div class="tm-map-pin pin-base">🏢</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        window.L.marker([basePt.lat, basePt.lng], { icon: baseIcon })
+          .bindPopup(`<strong>Partida:</strong><br>${escapeHtml(basePt.label)}`)
+          .addTo(leafletLayerGroup);
+
+        const polyCoords = [[basePt.lat, basePt.lng]];
+        let ord = 0;
+        visible.forEach(s => {
+          if (!s.done) ord++;
+          const pinClass = s.done ? 'pin-done' : (s.type === 'coleta' ? 'pin-coleta' : 'pin-entrega');
+          const lbl = s.done ? '✓' : String(ord);
+          const icon = window.L.divIcon({
+            className: '',
+            html: `<div class="tm-map-pin ${pinClass}">${lbl}</div>`,
+            iconSize: [26, 26],
+            iconAnchor: [13, 13]
+          });
+          const popupHtml = `
+            <div style="font-family:sans-serif;min-width:150px;">
+              <strong>${s.done ? '✓ ' : ord + '. '}${escapeHtml(s.name)}</strong><br/>
+              <span style="color:#475569;font-size:12px;">${escapeHtml(s.city || '')}${s.address ? ' — ' + escapeHtml(s.address) : ''}</span>
+              ${s.freight > 0 ? `<br/><strong style="color:#1D4ED8;font-size:12px;">${formatCurrencyBR(s.freight)}</strong>` : ''}
+            </div>`;
+          window.L.marker([s.lat, s.lng], { icon }).bindPopup(popupHtml).addTo(leafletLayerGroup);
+          boundsPts.push([s.lat, s.lng]);
+          if (!s.done) polyCoords.push([s.lat, s.lng]);
+        });
+
+        if (settings.returnToBase && polyCoords.length > 1) {
+          polyCoords.push([basePt.lat, basePt.lng]);
+        }
+
+        if (polyCoords.length > 1) {
+          window.L.polyline(polyCoords, {
+            color: '#2563EB',
+            weight: 3.5,
+            opacity: 0.85,
+            dashArray: isOptimized ? null : '6 6'
+          }).addTo(leafletLayerGroup);
+        }
+
+        if (fitBounds && boundsPts.length > 0) {
+          if (boundsPts.length === 1) {
+            leafletMapInstance.setView(boundsPts[0], 13);
+          } else {
+            leafletMapInstance.fitBounds(boundsPts, { padding: [28, 28], maxZoom: 14 });
+          }
+        }
+      } else {
+        // Offline / Fallback schematic canvas map
+        mapDiv.style.display = 'none';
+        fallbackCanvas.style.display = 'block';
+        drawOfflineSchematicMap(fallbackCanvas, basePt, visible);
+      }
+    }
+
+    function drawOfflineSchematicMap(canvas, basePt, visible) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 340;
+      const h = 270;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.fillStyle = isDark ? '#0F172A' : '#EFF6FF';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(37,99,235,0.09)';
+      ctx.lineWidth = 1;
+      for (let gx = 32; gx < w; gx += 36) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 32; gy < h; gy += 36) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      const allPts = [basePt, ...visible];
+      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      allPts.forEach(p => {
+        if (p.lat < minLat) minLat = p.lat;
+        if (p.lat > maxLat) maxLat = p.lat;
+        if (p.lng < minLng) minLng = p.lng;
+        if (p.lng > maxLng) maxLng = p.lng;
+      });
+      const pad = 38;
+      const spanLat = Math.max(0.02, maxLat - minLat);
+      const spanLng = Math.max(0.02, maxLng - minLng);
+      const project = (lat, lng) => ({
+        x: pad + ((lng - minLng) / spanLng) * (w - pad * 2),
+        y: (h - pad) - ((lat - minLat) / spanLat) * (h - pad * 2)
+      });
+
+      const pending = visible.filter(s => !s.done);
+      const linePts = [basePt, ...pending];
+      if (settings.returnToBase && pending.length > 0) linePts.push(basePt);
+
+      if (linePts.length > 1) {
+        ctx.strokeStyle = '#2563EB';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash(isOptimized ? [] : [5, 5]);
+        ctx.beginPath();
+        linePts.forEach((p, idx) => {
+          const xy = project(p.lat, p.lng);
+          if (idx === 0) ctx.moveTo(xy.x, xy.y);
+          else ctx.lineTo(xy.x, xy.y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const drawPin = (xy, bg, text, caption) => {
+        ctx.beginPath();
+        ctx.arc(xy.x, xy.y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, xy.x, xy.y + 0.5);
+        if (caption) {
+          ctx.fillStyle = isDark ? '#E2E8F0' : '#0F172A';
+          ctx.font = 'bold 10px sans-serif';
+          ctx.fillText(caption.slice(0, 18), xy.x, xy.y + 20);
+        }
+      };
+
+      drawPin(project(basePt.lat, basePt.lng), '#0F172A', 'B', 'Base');
+      let ord = 0;
+      visible.forEach(s => {
+        if (!s.done) ord++;
+        const bg = s.done ? '#059669' : (s.type === 'coleta' ? '#9333EA' : '#2563EB');
+        drawPin(project(s.lat, s.lng), bg, s.done ? '✓' : String(ord), s.city || s.name);
+      });
+    }
+
     function getPendingBatches() {
       const pending = getActiveStops().filter(s => !s.done);
       const batches = [];
@@ -3595,8 +4609,13 @@
       if (routeMeta.distKm != null) {
         text += `🛣️ *Estimativa:* ${routeMeta.distKm} km • ${formatDuration(routeMeta.durationMin)}\n`;
       }
-      if (fin.total > 0) {
+      const waExpTotal = getExpensesTotal();
+      if (fin.total > 0 || waExpTotal > 0) {
         text += `💰 *Fretes:* Total ${formatCurrencyBR(fin.total)} | ✅ Recebido: ${formatCurrencyBR(fin.paid)} | ⏳ A Receber: ${formatCurrencyBR(fin.pending)}\n`;
+        if (waExpTotal > 0) {
+          const waNet = Math.round((fin.total - waExpTotal) * 100) / 100;
+          text += `💸 *Despesas:* ${formatCurrencyBR(waExpTotal)} | 📈 *Lucro Líquido:* ${formatCurrencyBR(waNet)}\n`;
+        }
       }
       text += `\n*Sequência de paradas:*\n`;
       activeList.forEach((s, idx) => {
@@ -3608,8 +4627,10 @@
         text += `\n${status} *${s.name}* [${typeTag}${dateTag}] — ${waCity}${leg}\n`;
         if (s.address) text += `   📌 ${s.address}\n`;
         const freightTxt = s.freight > 0 ? formatCurrencyBR(s.freight) : 'A definir';
-        const payTxt = s.paid ? `PAGO${s.paidAt ? ' às ' + s.paidAt : ''}` : 'PENDENTE';
+        const waPm = getPayMethodLabel(s.payMethod);
+        const payTxt = s.paid ? `PAGO${waPm ? ' (' + waPm + ')' : ''}${s.paidAt ? ' às ' + s.paidAt : ''}` : 'PENDENTE';
         text += `   💵 Frete: ${freightTxt} • ${s.paid ? '✅' : '⏳'} *${payTxt}*\n`;
+        if (s.pod && s.pod.receiverName) text += `   ✍️ Recebido por: ${s.pod.receiverName}\n`;
         if (s.obs) text += `   📝 ${s.obs}\n`;
       });
 
@@ -3661,19 +4682,39 @@
       } catch (e) {}
     }
 
-    async function downloadRoutePDF() {
-      const pdfStops = getActiveStops();
+    async function downloadRoutePDF(archivedEntry = null) {
+      const isHist = !!(archivedEntry && Array.isArray(archivedEntry.stops));
+      const pdfStops = isHist ? archivedEntry.stops : getActiveStops();
+      const pdfExpenses = isHist ? (archivedEntry.expenses || []) : expenses;
+      const pdfTrip = isHist ? {
+        driverName: archivedEntry.driverName || '',
+        vehiclePlate: archivedEntry.vehiclePlate || '',
+        startKm: archivedEntry.startKm || '',
+        finalKm: archivedEntry.finalKm || '',
+        platePhoto: null,
+        startKmPhoto: null,
+        kmPhoto: null
+      } : tripData;
+      const pdfMeta = isHist ? {
+        distKm: archivedEntry.distKm != null ? archivedEntry.distKm : null,
+        durationMin: archivedEntry.durationMin != null ? archivedEntry.durationMin : null
+      } : routeMeta;
+
       if (pdfStops.length === 0) {
         showToast('Nenhuma parada na rota para gerar PDF.');
         return;
       }
 
       const now = new Date();
-      const dateStr = activeDateFilter !== 'all' ? formatDateBR(activeDateFilter) : now.toLocaleDateString('pt-BR');
+      const dateStr = isHist
+        ? formatDateBR(archivedEntry.date)
+        : (activeDateFilter !== 'all' ? formatDateBR(activeDateFilter) : now.toLocaleDateString('pt-BR'));
       const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      const fileDate = activeDateFilter !== 'all'
-        ? activeDateFilter
-        : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const fileDate = isHist
+        ? archivedEntry.date
+        : (activeDateFilter !== 'all'
+          ? activeDateFilter
+          : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`);
       const fileName = `transporte-medeiros-rota-${fileDate}.pdf`;
 
       const wmEnabled = settings.pdfWatermarkEnabled !== false;
@@ -3681,7 +4722,7 @@
       const fadedWm = wmEnabled ? await buildFadedWatermarkDataUrl(getActiveWatermark(), wmOpacity) : null;
 
       if (!window.jspdf || !window.jspdf.jsPDF) {
-        openPrintableRouteFallback(dateStr, timeStr, fadedWm ? fadedWm.dataUrl : null);
+        openPrintableRouteFallback(dateStr, timeStr, fadedWm ? fadedWm.dataUrl : null, archivedEntry);
         return;
       }
 
@@ -3696,7 +4737,7 @@
         const doneCount = pdfStops.filter(s => s.done).length;
         const totalCount = pdfStops.length;
         const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-        const originLabel = formatOriginLabel();
+        const originLabel = isHist && archivedEntry.originName ? archivedEntry.originName : formatOriginLabel();
 
         const drawWatermark = (isFirstPage) => {
           if (!fadedWm || !fadedWm.dataUrl) return;
@@ -3794,8 +4835,8 @@
         const fin = getFinancialSummary(pdfStops);
         const kpis = [
           { label: 'PARADAS CONCLUÍDAS', value: `${doneCount} / ${totalCount} (${pct}%)` },
-          { label: 'DISTÂNCIA ESTIMADA', value: routeMeta.distKm != null ? `${routeMeta.distKm} km` : 'Não calculada' },
-          { label: 'TEMPO EM ESTRADA', value: routeMeta.durationMin != null ? formatDuration(routeMeta.durationMin) : 'Não calculado' }
+          { label: 'DISTÂNCIA ESTIMADA', value: pdfMeta.distKm != null ? `${pdfMeta.distKm} km` : 'Não calculada' },
+          { label: 'TEMPO EM ESTRADA', value: pdfMeta.durationMin != null ? formatDuration(pdfMeta.durationMin) : 'Não calculado' }
         ];
         kpis.forEach((k, i) => {
           const x = margin + i * (kpiW + kpiGap);
@@ -3874,7 +4915,11 @@
 
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(7.3);
-          const obsLines = s.obs ? doc.splitTextToSize(`Obs.: ${s.obs}`, cols.client.w - 4) : [];
+          const obsParts = [];
+          if (s.deadline) obsParts.push(`Prazo: ${s.deadline}`);
+          if (s.pod && s.pod.receiverName) obsParts.push(`Recebido por: ${s.pod.receiverName}`);
+          if (s.obs) obsParts.push(`Obs.: ${s.obs}`);
+          const obsLines = obsParts.length ? doc.splitTextToSize(obsParts.join(' | '), cols.client.w - 4) : [];
 
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8.0);
@@ -3978,7 +5023,9 @@
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(6.6);
           doc.setTextColor(isPaid ? 5 : 180, isPaid ? 150 : 83, isPaid ? 105 : 9);
-          doc.text(isPaid ? (s.paidAt ? `Pago ${s.paidAt}` : 'Pago') : 'Pendente', cols.freight.x + 12.5, y + 9.8, { align: 'center' });
+          const pdfPm = getPayMethodLabel(s.payMethod);
+          const pdfPayStr = isPaid ? (pdfPm ? `Pago (${pdfPm})` : (s.paidAt ? `Pago ${s.paidAt}` : 'Pago')) : 'Pendente';
+          doc.text(pdfPayStr, cols.freight.x + 12.5, y + 9.8, { align: 'center' });
 
           // Route Status badge
           const isDone = !!s.done;
@@ -4014,7 +5061,70 @@
         doc.text(`Recebido: ${formatCurrencyBR(fin.paid)}`, margin + 106, y + 7.5);
         doc.setTextColor(180, 83, 9);
         doc.text(`A Receber: ${formatCurrencyBR(fin.pending)}`, pageW - margin - 4, y + 7.5, { align: 'right' });
-        y += 10.5;
+        y += 11.5;
+
+        // Payment methods strip (if any paid with method)
+        const pmSummaryParts = [];
+        if (fin.byMethod.pix > 0) pmSummaryParts.push(`PIX: ${formatCurrencyBR(fin.byMethod.pix)}`);
+        if (fin.byMethod.dinheiro > 0) pmSummaryParts.push(`Dinheiro: ${formatCurrencyBR(fin.byMethod.dinheiro)}`);
+        if (fin.byMethod.cartao > 0) pmSummaryParts.push(`Cartão: ${formatCurrencyBR(fin.byMethod.cartao)}`);
+        if (fin.byMethod.faturado > 0) pmSummaryParts.push(`Faturado: ${formatCurrencyBR(fin.byMethod.faturado)}`);
+        if (pmSummaryParts.length > 0) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.4);
+          doc.setTextColor(71, 85, 105);
+          doc.text(`Formas de Pagamento Recebidas:  ${pmSummaryParts.join('   •   ')}`, margin + 2, y + 3.5);
+          y += 6.5;
+        }
+
+        // Expenses & Net Profit section (when expenses exist)
+        const pdfExpTotal = getExpensesTotal(pdfExpenses);
+        if (pdfExpenses.length > 0) {
+          const expNeededH = 18 + pdfExpenses.length * 6.2;
+          if (y + expNeededH > pageH - 20) {
+            doc.addPage();
+            drawPageHeader(false);
+            y = 26;
+          } else {
+            y += 4;
+          }
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(15, 23, 42);
+          doc.text('Despesas da Viagem e Lucro Líquido', margin, y);
+          y += 4;
+
+          pdfExpenses.forEach((ex) => {
+            if (y + 7 > pageH - 20) {
+              doc.addPage();
+              drawPageHeader(false);
+              y = 26;
+            }
+            doc.setDrawColor(226, 232, 240);
+            doc.line(margin, y + 5.8, margin + contentW, y + 5.8);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7.8);
+            doc.setTextColor(15, 23, 42);
+            doc.text(ex.category || 'Despesa', margin + 2, y + 4.2);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(71, 85, 105);
+            doc.text(doc.splitTextToSize(ex.desc || '-', 98)[0], margin + 46, y + 4.2);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(220, 38, 38);
+            doc.text(`- ${formatCurrencyBR(ex.amount)}`, pageW - margin - 2, y + 4.2, { align: 'right' });
+            y += 6.2;
+          });
+
+          const pdfNet = Math.round((fin.total - pdfExpTotal) * 100) / 100;
+          drawSoftBox(margin, y + 2, contentW, 8.5, 1.5, [236, 253, 245], [167, 243, 208]);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.2);
+          doc.setTextColor(220, 38, 38);
+          doc.text(`Total Despesas: ${formatCurrencyBR(pdfExpTotal)}`, margin + 4, y + 7.5);
+          doc.setTextColor(5, 150, 105);
+          doc.text(`LUCRO LÍQUIDO DO DIA: ${formatCurrencyBR(pdfNet)}`, pageW - margin - 4, y + 7.5, { align: 'right' });
+          y += 11;
+        }
 
         // Conference / Driver / Vehicle / KM Inicial / KM Final / KM Rodado block
         const confBoxH = 36;
@@ -4026,11 +5136,15 @@
           y += 9;
         }
 
-        const driverVal = (tripData.driverName || '').trim();
-        const plateVal = (tripData.vehiclePlate || '').trim();
-        const startKmVal = (tripData.startKm || '').trim();
-        const finalKmVal = (tripData.finalKm || '').trim();
-        const kmDiffInfo = getKmDriven();
+        const driverVal = (pdfTrip.driverName || '').trim();
+        const plateVal = (pdfTrip.vehiclePlate || '').trim();
+        const startKmVal = (pdfTrip.startKm || '').trim();
+        const finalKmVal = (pdfTrip.finalKm || '').trim();
+        const kmStartN = parseKmNumber(startKmVal);
+        const kmEndN = parseKmNumber(finalKmVal);
+        const kmDiffInfo = (kmStartN !== null && kmEndN !== null && kmEndN >= kmStartN)
+          ? { valid: true, diff: kmEndN - kmStartN }
+          : { valid: false, diff: null };
 
         drawSoftBox(margin, y, contentW, confBoxH, 2.5, [248, 250, 252], [226, 232, 240]);
         doc.setFont('helvetica', 'bold');
@@ -4063,7 +5177,7 @@
           doc.setFont('helvetica', 'bold');
           doc.setTextColor(15, 23, 42);
           doc.text(plateVal, r1Col2, y + 16.8);
-        } else if (tripData.platePhoto) {
+        } else if (pdfTrip.platePhoto) {
           doc.setFont('helvetica', 'bold');
           doc.setTextColor(29, 78, 216);
           doc.text('Ver foto abaixo', r1Col2, y + 16.8);
@@ -4094,7 +5208,7 @@
           doc.setFont('helvetica', 'bold');
           doc.setTextColor(15, 23, 42);
           doc.text(formatKmDisplay(startKmVal), r2Col1, y + 31.4);
-        } else if (tripData.startKmPhoto) {
+        } else if (pdfTrip.startKmPhoto) {
           doc.setFont('helvetica', 'bold');
           doc.setTextColor(29, 78, 216);
           doc.text('Ver foto abaixo', r2Col1, y + 31.4);
@@ -4108,7 +5222,7 @@
           doc.setFont('helvetica', 'bold');
           doc.setTextColor(15, 23, 42);
           doc.text(formatKmDisplay(finalKmVal), r2Col2, y + 31.4);
-        } else if (tripData.kmPhoto) {
+        } else if (pdfTrip.kmPhoto) {
           doc.setFont('helvetica', 'bold');
           doc.setTextColor(29, 78, 216);
           doc.text('Ver foto abaixo', r2Col2, y + 31.4);
@@ -4136,27 +5250,52 @@
 
         // Embedded Photos Section (Plate, Initial KM & Final KM) - 2-column grid
         const photoCards = [];
-        if (tripData.platePhoto && tripData.platePhoto.dataUrl) {
+        if (pdfTrip.platePhoto && pdfTrip.platePhoto.dataUrl) {
           photoCards.push({
             title: 'FOTO DA PLACA DO VEÍCULO',
             subtitle: plateVal ? `Placa: ${plateVal}` : 'Registro fotográfico da placa',
-            photo: tripData.platePhoto
+            photo: pdfTrip.platePhoto
           });
         }
-        if (tripData.startKmPhoto && tripData.startKmPhoto.dataUrl) {
+        if (pdfTrip.startKmPhoto && pdfTrip.startKmPhoto.dataUrl) {
           photoCards.push({
             title: 'FOTO DO KM INICIAL (SAÍDA)',
             subtitle: startKmVal ? `KM saída: ${formatKmDisplay(startKmVal)}` : 'Registro fotográfico do painel',
-            photo: tripData.startKmPhoto
+            photo: pdfTrip.startKmPhoto
           });
         }
-        if (tripData.kmPhoto && tripData.kmPhoto.dataUrl) {
+        if (pdfTrip.kmPhoto && pdfTrip.kmPhoto.dataUrl) {
           photoCards.push({
             title: 'FOTO DO KM FINAL (CHEGADA)',
             subtitle: finalKmVal ? `KM chegada: ${formatKmDisplay(finalKmVal)}` : 'Registro fotográfico do painel',
-            photo: tripData.kmPhoto
+            photo: pdfTrip.kmPhoto
           });
         }
+        pdfStops.forEach((s, i) => {
+          if (s.pod && s.pod.signatureDataUrl) {
+            photoCards.push({
+              title: `ASSINATURA — #${i + 1} ${(s.name || '').slice(0, 22).toUpperCase()}`,
+              subtitle: s.pod.receiverName ? `Recebido por: ${s.pod.receiverName}` : 'Assinatura digital do recebedor',
+              photo: { dataUrl: s.pod.signatureDataUrl, width: 320, height: 170, capturedAt: s.pod.signedAt || s.doneAt || '' }
+            });
+          }
+          if (s.pod && s.pod.photo && s.pod.photo.dataUrl) {
+            photoCards.push({
+              title: `CANHOTO — #${i + 1} ${(s.name || '').slice(0, 22).toUpperCase()}`,
+              subtitle: s.pod.receiverName ? `Recebido por: ${s.pod.receiverName}` : 'Foto do canhoto / entrega',
+              photo: s.pod.photo
+            });
+          }
+        });
+        pdfExpenses.forEach((ex) => {
+          if (ex.photo && ex.photo.dataUrl) {
+            photoCards.push({
+              title: `RECIBO — ${(ex.category || 'DESPESA').toUpperCase()}`,
+              subtitle: `${formatCurrencyBR(ex.amount)}${ex.desc ? ' • ' + ex.desc : ''}`,
+              photo: ex.photo
+            });
+          }
+        });
 
         if (photoCards.length > 0) {
           const cardH = 64;
@@ -4251,14 +5390,18 @@
         doc.save(fileName);
         showToast("PDF da rota baixado com marca d'água!");
       } catch (err) {
-        openPrintableRouteFallback(dateStr, timeStr, fadedWm ? fadedWm.dataUrl : null);
+        openPrintableRouteFallback(dateStr, timeStr, fadedWm ? fadedWm.dataUrl : null, archivedEntry);
       }
     }
 
-    function openPrintableRouteFallback(dateStr, timeStr, wmDataUrl) {
-      const printStops = getActiveStops();
+    function openPrintableRouteFallback(dateStr, timeStr, wmDataUrl, archivedEntry = null) {
+      const isHist = !!(archivedEntry && Array.isArray(archivedEntry.stops));
+      const printStops = isHist ? archivedEntry.stops : getActiveStops();
+      const printExpenses = isHist ? (archivedEntry.expenses || []) : expenses;
       const doneCount = printStops.filter(s => s.done).length;
       const fin = getFinancialSummary(printStops);
+      const printExpTotal = getExpensesTotal(printExpenses);
+      const printNet = Math.round((fin.total - printExpTotal) * 100) / 100;
       const rows = printStops.map((s, idx) => {
         const isColeta = s.type === 'coleta';
         const dateBadge = s.routeDate ? ` <span style="display:inline-block;margin-top:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#F1F5F9;color:#334155;">${escapeHtml(formatDateBR(s.routeDate))}</span>` : '';
@@ -4307,6 +5450,7 @@
           <div class="box" style="background:rgba(236,253,245,0.85);border-color:#A7F3D0;"><strong>Recebido (Pago):</strong><br><span style="color:#059669;font-weight:700;">${formatCurrencyBR(fin.paid)}</span></div>
           <div class="box" style="background:rgba(255,251,235,0.85);border-color:#FDE68A;"><strong>A Receber (Pendente):</strong><br><span style="color:#B45309;font-weight:700;">${formatCurrencyBR(fin.pending)}</span></div>
         </div>
+        ${printExpTotal > 0 ? `<div class="meta"><div class="box" style="background:rgba(254,242,242,0.85);border-color:#FECACA;"><strong>Despesas da Viagem:</strong><br><span style="color:#DC2626;font-weight:700;">- ${formatCurrencyBR(printExpTotal)}</span></div><div class="box" style="background:rgba(239,246,255,0.85);border-color:#BFDBFE;"><strong>Lucro Líquido do Dia:</strong><br><span style="color:#1D4ED8;font-weight:700;">${formatCurrencyBR(printNet)}</span></div></div>` : ''}
         <table><thead><tr><th>#</th><th>Cliente / Tipo</th><th>Cidade / Endereço</th><th>Trecho</th><th>Frete / Pagto</th><th>Rota</th></tr></thead><tbody>${rows}</tbody></table>
         <div class="meta" style="margin-top:16px;">
           <div class="box"><strong>Motorista:</strong><br>${escapeHtml(tripData.driverName || '_______________________')}</div>
@@ -4497,6 +5641,7 @@
       tripData.finalKm = '';
       tripData.startKmPhoto = null;
       tripData.kmPhoto = null;
+      expenses = [];
       saveState();
       renderTripPanel();
       showToast('KM inicial, KM final e fotos do painel limpos.');
@@ -4610,6 +5755,717 @@
       renderTripSummaryChips();
     }
 
+    /* ========= EXPENSES (DESPESAS DA VIAGEM) ========= */
+    function getExpensesTotal(expList = null) {
+      const list = expList || expenses;
+      return Math.round(list.reduce((acc, e) => acc + (Number(e.amount) || 0), 0) * 100) / 100;
+    }
+
+    function toggleExpensePanel() {
+      expensePanelOpen = !expensePanelOpen;
+      renderExpensePanel();
+    }
+
+    async function handlePendingExpensePhoto(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      showToast('Processando foto do recibo...');
+      try {
+        pendingExpensePhoto = await compressImageFile(file, 900, 0.76);
+        const card = document.getElementById('previewExpPending');
+        const img = document.getElementById('imgExpPending');
+        if (img) img.src = pendingExpensePhoto.dataUrl;
+        if (card) card.classList.add('has-photo');
+        showToast('Recibo anexado! Toque em Adicionar Despesa.');
+      } catch (e) {
+        showToast('Erro ao processar foto do recibo.');
+      } finally {
+        inputEl.value = '';
+      }
+    }
+
+    function clearPendingExpensePhoto() {
+      pendingExpensePhoto = null;
+      const card = document.getElementById('previewExpPending');
+      if (card) card.classList.remove('has-photo');
+    }
+
+    function addExpense() {
+      const category = document.getElementById('inpExpCat').value || 'Outros';
+      const amount = parseCurrencyBR(document.getElementById('inpExpAmount').value);
+      const desc = document.getElementById('inpExpDesc').value.trim();
+      if (amount <= 0) {
+        showToast('Informe o valor da despesa.');
+        return;
+      }
+      expenses.unshift({
+        id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        category,
+        amount,
+        desc,
+        photo: pendingExpensePhoto || null,
+        date: activeDateFilter !== 'all' ? activeDateFilter : getLocalDateISO(0),
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      });
+      document.getElementById('inpExpAmount').value = '';
+      document.getElementById('inpExpDesc').value = '';
+      clearPendingExpensePhoto();
+      saveState();
+      renderRouteView();
+      showToast(`Despesa de ${formatCurrencyBR(amount)} lançada!`);
+    }
+
+    function removeExpense(id) {
+      expenses = expenses.filter(e => e.id !== id);
+      saveState();
+      renderRouteView();
+      showToast('Despesa removida.');
+    }
+
+    function openExpensePhotoLightbox(id) {
+      const e = expenses.find(x => x.id === id);
+      if (!e || !e.photo || !e.photo.dataUrl) return;
+      openGenericLightbox(`Recibo — ${e.category}`, e.photo.dataUrl, `${formatCurrencyBR(e.amount)}${e.desc ? ' • ' + e.desc : ''}`);
+    }
+
+    function openGenericLightbox(title, dataUrl, caption = '') {
+      if (!dataUrl) return;
+      document.getElementById('lightboxTitle').textContent = title || 'Visualizar Foto';
+      document.getElementById('lightboxImg').src = dataUrl;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function renderExpensePanel() {
+      const panel = document.getElementById('expensePanel');
+      const btn = document.getElementById('btnToggleExpense');
+      const chipsEl = document.getElementById('expenseSummaryChips');
+      const listEl = document.getElementById('expensesList');
+      if (!panel) return;
+
+      panel.classList.toggle('open', expensePanelOpen);
+      if (btn) btn.textContent = expensePanelOpen ? 'Recolher' : 'Lançar Gasto';
+
+      const expTotal = getExpensesTotal();
+      const fin = getFinancialSummary();
+      const net = Math.round((fin.total - expTotal) * 100) / 100;
+
+      if (chipsEl) {
+        if (expenses.length === 0) {
+          chipsEl.innerHTML = `<span class="chip chip-muted">Combustível, Pedágio, Chapa, Alimentação</span>`;
+        } else {
+          chipsEl.innerHTML = `
+            <span class="chip" style="background:var(--danger-bg);color:var(--danger);border-color:var(--danger-border);">💸 ${formatCurrencyBR(expTotal)} (${expenses.length})</span>
+            <span class="chip chip-ok">📈 Lucro: ${formatCurrencyBR(net)}</span>`;
+        }
+      }
+
+      if (listEl) {
+        if (expenses.length === 0) {
+          listEl.innerHTML = `<div style="font-size:0.8rem; color:var(--muted); text-align:center; padding:8px 0;">Nenhuma despesa lançada nesta viagem.</div>`;
+        } else {
+          listEl.innerHTML = expenses.map(e => `
+            <div class="expense-item">
+              <div class="expense-item-left">
+                ${e.photo && e.photo.dataUrl ? `<img src="${e.photo.dataUrl}" class="expense-thumb" alt="Recibo" onclick="openExpensePhotoLightbox('${e.id}')" />` : ''}
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:700; font-size:0.85rem; color:var(--blue-950);">${escapeHtml(e.category)} • <span style="color:var(--danger);">${formatCurrencyBR(e.amount)}</span></div>
+                  <div style="font-size:0.75rem; color:var(--muted);">${escapeHtml(e.desc || 'Sem observação')}${e.time ? ' • ' + escapeHtml(e.time) : ''}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-icon" onclick="removeExpense('${e.id}')" title="Excluir despesa" style="color:var(--danger);">✕</button>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    /* ========= POD: CANHOTO & ASSINATURA DIGITAL ========= */
+    let podSigDrawing = false;
+    let podSigHasStroke = false;
+    let podPendingPhoto = null;
+    let podCanvasBound = false;
+
+    function initPodCanvas() {
+      const canvas = document.getElementById('podSigCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width || 320));
+      const h = 170;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (podCanvasBound) return;
+      podCanvasBound = true;
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const touch = e.touches && e.touches[0];
+        const cx = touch ? touch.clientX : e.clientX;
+        const cy = touch ? touch.clientY : e.clientY;
+        return {
+          x: (cx - r.left) * (canvas.width / r.width),
+          y: (cy - r.top) * (canvas.height / r.height)
+        };
+      };
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        podSigDrawing = true;
+        podSigHasStroke = true;
+        const hint = document.getElementById('podSigHint');
+        if (hint) hint.style.display = 'none';
+        const p = getPos(e);
+        const c = canvas.getContext('2d');
+        c.strokeStyle = '#0F172A';
+        c.lineWidth = 2.6;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(p.x, p.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!podSigDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        const c = canvas.getContext('2d');
+        c.lineTo(p.x, p.y);
+        c.stroke();
+      };
+
+      const endDraw = () => { podSigDrawing = false; };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function clearPodSignature() {
+      const canvas = document.getElementById('podSigCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      podSigHasStroke = false;
+      const hint = document.getElementById('podSigHint');
+      if (hint) hint.style.display = 'grid';
+    }
+
+    function openPodModal(stopId) {
+      const s = stops.find(x => x.id === stopId);
+      if (!s) return;
+      document.getElementById('podStopId').value = s.id;
+      document.getElementById('podModalTitle').textContent = s.done ? 'Comprovante de Entrega' : 'Concluir Entrega / Comprovante';
+      document.getElementById('podStopLabel').textContent = `${s.name} — ${s.city || ''}${s.address ? ' (' + s.address + ')' : ''}`;
+      document.getElementById('podReceiverName').value = (s.pod && s.pod.receiverName) || '';
+      document.getElementById('btnPodQuickComplete').style.display = s.done ? 'none' : 'inline-flex';
+
+      podPendingPhoto = (s.pod && s.pod.photo) ? { ...s.pod.photo } : null;
+      const prevCard = document.getElementById('previewPodPhoto');
+      if (podPendingPhoto && podPendingPhoto.dataUrl) {
+        document.getElementById('imgPodPhoto').src = podPendingPhoto.dataUrl;
+        prevCard.classList.add('has-photo');
+      } else {
+        prevCard.classList.remove('has-photo');
+      }
+
+      document.getElementById('podModal').classList.add('open');
+
+      setTimeout(() => {
+        initPodCanvas();
+        clearPodSignature();
+        if (s.pod && s.pod.signatureDataUrl) {
+          const canvas = document.getElementById('podSigCanvas');
+          const img = new Image();
+          img.onload = () => {
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            podSigHasStroke = true;
+            const hint = document.getElementById('podSigHint');
+            if (hint) hint.style.display = 'none';
+          };
+          img.src = s.pod.signatureDataUrl;
+        }
+      }, 40);
+    }
+
+    function closePodModal() {
+      document.getElementById('podModal').classList.remove('open');
+    }
+
+    async function handlePodPhotoUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      showToast('Processando foto do canhoto...');
+      try {
+        podPendingPhoto = await compressImageFile(file, 960, 0.78);
+        document.getElementById('imgPodPhoto').src = podPendingPhoto.dataUrl;
+        document.getElementById('previewPodPhoto').classList.add('has-photo');
+        showToast('Foto do canhoto anexada!');
+      } catch (e) {
+        showToast('Erro ao processar foto do canhoto.');
+      } finally {
+        inputEl.value = '';
+      }
+    }
+
+    function removePodPhoto() {
+      podPendingPhoto = null;
+      document.getElementById('previewPodPhoto').classList.remove('has-photo');
+    }
+
+    function openPodPhotoLightbox() {
+      if (podPendingPhoto && podPendingPhoto.dataUrl) {
+        openGenericLightbox('Foto do Canhoto / Mercadoria', podPendingPhoto.dataUrl, '');
+      }
+    }
+
+    function savePodAndComplete(quickNoPod = false) {
+      const id = document.getElementById('podStopId').value;
+      const s = stops.find(x => x.id === id);
+      if (!s) { closePodModal(); return; }
+
+      const nowTime = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (!quickNoPod) {
+        const receiverName = document.getElementById('podReceiverName').value.trim();
+        let signatureDataUrl = null;
+        if (podSigHasStroke) {
+          const canvas = document.getElementById('podSigCanvas');
+          if (canvas) signatureDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        }
+        if (receiverName || signatureDataUrl || podPendingPhoto) {
+          s.pod = {
+            receiverName,
+            signatureDataUrl,
+            photo: podPendingPhoto || null,
+            signedAt: (s.pod && s.pod.signedAt) || nowTime
+          };
+        } else {
+          s.pod = null;
+        }
+      }
+
+      if (!s.done) {
+        s.done = true;
+        s.doneAt = nowTime;
+        stops = [...stops.filter(x => !x.done), ...stops.filter(x => x.done)];
+      }
+      saveState();
+      closePodModal();
+      renderRouteView();
+      showToast(s.pod ? 'Entrega concluída com comprovante salvo!' : 'Entrega marcada como concluída!');
+    }
+
+    function sendPodWhatsApp() {
+      const id = document.getElementById('podStopId').value;
+      const s = stops.find(x => x.id === id);
+      if (!s) return;
+      const rec = document.getElementById('podReceiverName').value.trim() || (s.pod && s.pod.receiverName) || '';
+      const nowTime = s.doneAt || new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = formatDateBR(s.routeDate || getLocalDateISO(0));
+      const actionTxt = s.type === 'coleta' ? 'Coleta' : 'Entrega';
+      let text = `✅ *Comprovante de ${actionTxt} — Transporte Medeiros*
+`;
+      text += `📅 Data: ${dateStr} às ${nowTime}
+`;
+      text += `🏢 Cliente: *${s.name}*
+`;
+      if (s.address || s.city) text += `📍 Local: ${[s.address, s.city].filter(Boolean).join(', ')}
+`;
+      if (rec) text += `✍️ Recebido por: *${rec}*
+`;
+      if (s.freight > 0) {
+        const payInfo = s.paid ? `PAGO${s.payMethod ? ' (' + getPayMethodLabel(s.payMethod) + ')' : ''}` : 'PENDENTE';
+        text += `💵 Frete: ${formatCurrencyBR(s.freight)} — ${payInfo}
+`;
+      }
+      if (tripData.driverName) text += `🚚 Motorista: ${tripData.driverName}${tripData.vehiclePlate ? ' (' + tripData.vehiclePlate + ')' : ''}
+`;
+      const digits = getWhatsAppPhoneDigits(s.phone);
+      const base = digits ? `https://wa.me/${digits}` : `https://wa.me/`;
+      window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    /* ========= HISTÓRICO DE ROTAS & FECHAMENTO MENSAL ========= */
+    function recomputeHistoryEntryTotals(entry) {
+      const list = Array.isArray(entry.stops) ? entry.stops : [];
+      const expList = Array.isArray(entry.expenses) ? entry.expenses : [];
+      const fin = getFinancialSummary(list);
+      const expTotal = getExpensesTotal(expList);
+      entry.totalFreight = fin.total;
+      entry.totalPaid = fin.paid;
+      entry.totalPending = fin.pending;
+      entry.byMethod = fin.byMethod;
+      entry.totalExpenses = expTotal;
+      entry.netProfit = Math.round((fin.total - expTotal) * 100) / 100;
+      entry.stopsTotal = list.length;
+      entry.stopsDone = list.filter(s => s.done).length;
+    }
+
+    function archiveCurrentDay() {
+      const targetStops = getActiveStops();
+      if (targetStops.length === 0 && expenses.length === 0) {
+        showToast('Não há paradas ou despesas para arquivar.');
+        return;
+      }
+      const archiveDate = activeDateFilter !== 'all'
+        ? activeDateFilter
+        : (targetStops[0] && targetStops[0].routeDate) || getLocalDateISO(0);
+      const fin = getFinancialSummary(targetStops);
+      const expTotal = getExpensesTotal();
+      const net = Math.round((fin.total - expTotal) * 100) / 100;
+      const labelDate = formatDateBR(archiveDate);
+
+      if (!confirm(`Encerrar e arquivar a rota de ${labelDate} no Histórico?
+
+• Paradas: ${targetStops.length}
+• Fretes: ${formatCurrencyBR(fin.total)}
+• Despesas: ${formatCurrencyBR(expTotal)}
+• Lucro Líquido: ${formatCurrencyBR(net)}
+
+As paradas arquivadas e os gastos do dia serão limpos para começar a próxima rota.`)) {
+        return;
+      }
+
+      // Clone stops keeping essential data + lightweight signatures (strip heavy photos if needed only on quota error)
+      const clonedStops = targetStops.map(s => ({ ...s }));
+      const clonedExpenses = expenses.map(e => ({ ...e }));
+      const kmInfo = getKmDriven();
+
+      const entry = {
+        id: 'h_' + Date.now(),
+        date: archiveDate,
+        archivedAt: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        driverName: tripData.driverName || '',
+        vehiclePlate: tripData.vehiclePlate || '',
+        startKm: tripData.startKm || '',
+        finalKm: tripData.finalKm || '',
+        kmDriven: kmInfo.valid ? kmInfo.diff : null,
+        distKm: routeMeta.distKm,
+        durationMin: routeMeta.durationMin,
+        originName: formatOriginLabel(),
+        stops: clonedStops,
+        expenses: clonedExpenses
+      };
+      recomputeHistoryEntryTotals(entry);
+      routeHistory.unshift(entry);
+
+      // Remove archived stops from active list & reset daily trip KMs/expenses
+      if (activeDateFilter === 'all') {
+        stops = [];
+      } else {
+        stops = stops.filter(s => (s.routeDate || '') !== activeDateFilter);
+        activeDateFilter = 'all';
+      }
+      expenses = [];
+      isOptimized = false;
+      routeMeta = { distKm: null, durationMin: null, method: '' };
+      tripData.startKm = '';
+      tripData.finalKm = '';
+      tripData.startKmPhoto = null;
+      tripData.kmPhoto = null;
+
+      try {
+        saveState();
+      } catch (e) {
+        // Fallback: strip photos inside the new archive entry if storage is tight
+        entry.stops.forEach(s => { if (s.pod && s.pod.photo) s.pod.photo = null; });
+        entry.expenses.forEach(ex => { ex.photo = null; });
+        saveState();
+      }
+
+      switchView('historico');
+      showToast(`Rota de ${labelDate} arquivada no Histórico!`);
+    }
+
+    function setHistoryPeriod(period) {
+      activeHistoryPeriod = period || 'month';
+      document.querySelectorAll('[data-hperiod]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hperiod === activeHistoryPeriod);
+      });
+      renderHistoryView();
+    }
+
+    function filterHistoryByPeriod(list) {
+      const now = new Date();
+      const curY = now.getFullYear();
+      const curM = now.getMonth();
+      if (activeHistoryPeriod === 'all') return list;
+      if (activeHistoryPeriod === 'week') {
+        const cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - 6);
+        const cutIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
+        return list.filter(h => (h.date || '') >= cutIso);
+      }
+      if (activeHistoryPeriod === 'month') {
+        const prefix = `${curY}-${String(curM + 1).padStart(2, '0')}`;
+        return list.filter(h => (h.date || '').startsWith(prefix));
+      }
+      if (activeHistoryPeriod === 'prevMonth') {
+        const prev = new Date(curY, curM - 1, 1);
+        const prefix = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+        return list.filter(h => (h.date || '').startsWith(prefix));
+      }
+      return list;
+    }
+
+    function toggleHistoryDayExpand(id) {
+      if (expandedHistoryIds.has(id)) expandedHistoryIds.delete(id);
+      else expandedHistoryIds.add(id);
+      renderHistoryView();
+    }
+
+    function deleteHistoryEntry(id) {
+      if (!confirm('Excluir este dia do histórico?')) return;
+      routeHistory = routeHistory.filter(h => h.id !== id);
+      expandedHistoryIds.delete(id);
+      saveState();
+      renderHistoryView();
+      showToast('Registro excluído do histórico.');
+    }
+
+    function downloadHistoryPDF(histId) {
+      const entry = routeHistory.find(h => h.id === histId);
+      if (!entry) return;
+      downloadRoutePDF(entry);
+    }
+
+    function renderHistoryView() {
+      document.querySelectorAll('[data-hperiod]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hperiod === activeHistoryPeriod);
+      });
+
+      const filtered = filterHistoryByPeriod(routeHistory);
+
+      // Include current active day in totals only if user hasn't archived yet? Keep Histórico strictly showing archived days + pending receivables from archived days so numbers never double-count!
+      let totFreight = 0, totExp = 0, totPaid = 0, totPending = 0;
+      const pmSum = { pix: 0, dinheiro: 0, cartao: 0, faturado: 0 };
+
+      filtered.forEach(h => {
+        recomputeHistoryEntryTotals(h);
+        totFreight += h.totalFreight || 0;
+        totExp += h.totalExpenses || 0;
+        totPaid += h.totalPaid || 0;
+        totPending += h.totalPending || 0;
+        if (h.byMethod) {
+          pmSum.pix += h.byMethod.pix || 0;
+          pmSum.dinheiro += h.byMethod.dinheiro || 0;
+          pmSum.cartao += h.byMethod.cartao || 0;
+          pmSum.faturado += h.byMethod.faturado || 0;
+        }
+      });
+      const netProfit = Math.round((totFreight - totExp) * 100) / 100;
+
+      document.getElementById('histTotalFreight').textContent = formatCurrencyBR(totFreight);
+      document.getElementById('histTotalExpenses').textContent = formatCurrencyBR(totExp);
+      document.getElementById('histNetProfit').textContent = formatCurrencyBR(netProfit);
+      document.getElementById('histTotalPaid').textContent = formatCurrencyBR(totPaid);
+      document.getElementById('histTotalPending').textContent = formatCurrencyBR(totPending);
+
+      const pmEl = document.getElementById('histPayBreakdown');
+      if (pmEl) {
+        pmEl.innerHTML = `
+          <div class="hist-pay-pill"><span>PIX</span><strong>${formatCurrencyBR(pmSum.pix)}</strong></div>
+          <div class="hist-pay-pill"><span>Dinheiro</span><strong>${formatCurrencyBR(pmSum.dinheiro)}</strong></div>
+          <div class="hist-pay-pill"><span>Cartão</span><strong>${formatCurrencyBR(pmSum.cartao)}</strong></div>
+          <div class="hist-pay-pill"><span>Faturado</span><strong>${formatCurrencyBR(pmSum.faturado)}</strong></div>`;
+      }
+
+      // Pending receivables across ALL archived days
+      const allPending = [];
+      routeHistory.forEach(h => {
+        (h.stops || []).forEach(s => {
+          if (!s.paid && (Number(s.freight) || 0) > 0) {
+            allPending.push({ histId: h.id, date: h.date, stop: s });
+          }
+        });
+      });
+
+      const pendCard = document.getElementById('histPendingCard');
+      const pendList = document.getElementById('histPendingList');
+      document.getElementById('histPendingCount').textContent = `${allPending.length}`;
+      if (allPending.length > 0) {
+        pendCard.style.display = 'block';
+        pendList.innerHTML = allPending.map(item => `
+          <div class="pending-hist-row">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700; font-size:0.86rem; color:var(--blue-950);">${escapeHtml(item.stop.name)} <span class="chip">${escapeHtml(item.stop.city || '')}</span></div>
+              <div style="font-size:0.76rem; color:var(--warn-text); margin-top:2px;">📅 ${escapeHtml(formatDateBR(item.date))} • <strong>${formatCurrencyBR(item.stop.freight)}</strong></div>
+            </div>
+            <button type="button" class="btn btn-pay btn-sm" onclick="toggleStopPaid('${item.stop.id}', '${item.histId}')">Receber</button>
+          </div>
+        `).join('');
+      } else {
+        pendCard.style.display = 'none';
+      }
+
+      document.getElementById('histDaysCount').textContent = `${filtered.length} dia(s)`;
+      const daysEl = document.getElementById('histDaysList');
+      if (filtered.length === 0) {
+        daysEl.innerHTML = `
+          <div class="empty-state">
+            <p>Nenhum dia arquivado neste período.<br/>Na aba <strong>Rota</strong>, toque em <strong>Encerrar Dia</strong> ao finalizar suas entregas para salvar aqui.</p>
+          </div>`;
+        return;
+      }
+
+      daysEl.innerHTML = filtered.map(h => {
+        const isOpen = expandedHistoryIds.has(h.id);
+        const stopsHtml = (h.stops || []).map((s, i) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border); font-size:0.8rem;">
+            <div style="min-width:0; flex:1;">
+              <strong>${i + 1}. ${escapeHtml(s.name)}</strong> (${escapeHtml(s.city || '')})
+              ${s.pod && s.pod.receiverName ? `<div style="font-size:0.72rem; color:var(--success);">✍️ Recebido por: ${escapeHtml(s.pod.receiverName)}</div>` : ''}
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <strong>${s.freight > 0 ? formatCurrencyBR(s.freight) : '--'}</strong><br/>
+              <span class="chip ${s.paid ? 'chip-pay-paid' : 'chip-pay-pending'}" style="cursor:pointer;" onclick="toggleStopPaid('${s.id}', '${h.id}')">${s.paid ? '✓ Pago' + (s.payMethod ? ' • ' + getPayMethodLabel(s.payMethod) : '') : '⏳ Pendente'}</span>
+            </div>
+          </div>
+        `).join('');
+
+        const expHtml = (h.expenses && h.expenses.length > 0)
+          ? `<div style="margin-top:8px; font-size:0.76rem; color:var(--danger);"><strong>Despesas:</strong> ${h.expenses.map(e => `${escapeHtml(e.category)} (${formatCurrencyBR(e.amount)})`).join(' • ')}</div>`
+          : '';
+
+        return `
+          <article class="hist-day-card">
+            <div class="hist-day-head">
+              <div>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--blue-950);">📅 ${escapeHtml(formatDateBR(h.date))}</div>
+                <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">
+                  ${h.stopsDone}/${h.stopsTotal} paradas${h.kmDriven != null ? ' • ' + h.kmDriven.toLocaleString('pt-BR') + ' km rodados' : ''}${h.driverName ? ' • ' + escapeHtml(h.driverName) : ''}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800; font-size:0.95rem; color:var(--blue-700);">Lucro: ${formatCurrencyBR(h.netProfit)}</div>
+                <div style="font-size:0.73rem; color:var(--muted);">Fretes: ${formatCurrencyBR(h.totalFreight)}${h.totalExpenses > 0 ? ' • Gastos: ' + formatCurrencyBR(h.totalExpenses) : ''}</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="chip chip-pay-paid">✓ Pago: ${formatCurrencyBR(h.totalPaid)}</span>
+              ${h.totalPending > 0 ? `<span class="chip chip-pay-pending">⏳ A Receber: ${formatCurrencyBR(h.totalPending)}</span>` : ''}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleHistoryDayExpand('${h.id}')">${isOpen ? 'Ocultar detalhes' : 'Ver paradas'}</button>
+              <button type="button" class="btn btn-pdf btn-sm" onclick="downloadHistoryPDF('${h.id}')">PDF</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteHistoryEntry('${h.id}')">Excluir</button>
+            </div>
+            <div class="hist-day-stops ${isOpen ? 'open' : ''}">
+              ${stopsHtml || '<div style="font-size:0.78rem;color:var(--muted);">Sem paradas registradas.</div>'}
+              ${expHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========= BACKUP & RESTAURAÇÃO (EXPORTAR / IMPORTAR JSON) ========= */
+    function exportAppBackup() {
+      const payload = {
+        app: 'Transporte Medeiros PWA',
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        data: {
+          settings,
+          clients,
+          stops,
+          tripData,
+          expenses,
+          routeHistory,
+          customWatermark,
+          theme: localStorage.getItem(STORAGE_KEYS.theme) || 'light'
+        }
+      };
+      try {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `transporte-medeiros-backup-${getLocalDateISO(0)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Arquivo de backup exportado com sucesso!');
+      } catch (e) {
+        showToast('Não foi possível gerar o arquivo de backup.');
+      }
+    }
+
+    function importAppBackup(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const d = (parsed && parsed.data) || parsed;
+          if (!d || (!Array.isArray(d.clients) && !Array.isArray(d.stops) && !d.settings)) {
+            showToast('Arquivo inválido. Selecione um backup da Transporte Medeiros (.json).');
+            return;
+          }
+          const cCount = Array.isArray(d.clients) ? d.clients.length : 0;
+          const sCount = Array.isArray(d.stops) ? d.stops.length : 0;
+          const hCount = Array.isArray(d.routeHistory) ? d.routeHistory.length : 0;
+          if (!confirm(`Restaurar este backup?
+
+• Clientes Fixos: ${cCount}
+• Paradas ativas: ${sCount}
+• Dias no Histórico: ${hCount}
+
+Os dados atuais neste aparelho serão substituídos pelo backup.`)) {
+            return;
+          }
+          if (d.settings) settings = { ...DEFAULT_SETTINGS, ...d.settings };
+          if (Array.isArray(d.clients)) clients = d.clients;
+          if (Array.isArray(d.stops)) stops = d.stops.map(s => ({
+            ...s,
+            state: (s.state || 'SP').toUpperCase(),
+            type: s.type === 'coleta' ? 'coleta' : 'entrega',
+            freight: Number(s.freight) || 0,
+            paid: !!s.paid,
+            payMethod: s.payMethod || '',
+            phone: s.phone || '',
+            priority: s.priority === 'first' || s.priority === 'last' ? s.priority : 'normal',
+            deadline: s.deadline || '',
+            pod: s.pod || null,
+            routeDate: normalizeRouteDate(s.routeDate)
+          }));
+          if (d.tripData) tripData = { ...DEFAULT_TRIP, ...d.tripData };
+          if (Array.isArray(d.expenses)) expenses = d.expenses;
+          if (Array.isArray(d.routeHistory)) routeHistory = d.routeHistory;
+          if (d.customWatermark !== undefined) {
+            customWatermark = d.customWatermark;
+            if (customWatermark) localStorage.setItem(STORAGE_KEYS.customWatermark, JSON.stringify(customWatermark));
+            else localStorage.removeItem(STORAGE_KEYS.customWatermark);
+          }
+          if (d.theme) applyTheme(d.theme, true);
+          isOptimized = false;
+          saveState();
+          renderSettingsView();
+          renderRouteView();
+          showToast('Backup restaurado com sucesso!');
+        } catch (e) {
+          showToast('Erro ao ler o arquivo de backup. Verifique se é um .json válido.');
+        } finally {
+          inputEl.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function renderRouteView() {
       renderTripPanel();
       document.getElementById('originDisplay').textContent = formatOriginLabel();
@@ -4643,10 +6499,15 @@
       document.getElementById('statDist').textContent = routeMeta.distKm != null ? `${routeMeta.distKm} km` : '-- km';
       document.getElementById('statTime').textContent = routeMeta.durationMin != null ? formatDuration(routeMeta.durationMin) : '--';
 
+      renderExpensePanel();
       const fin = getFinancialSummary(visibleStops);
+      const expTotal = getExpensesTotal();
+      const netProfit = Math.round((fin.total - expTotal) * 100) / 100;
       document.getElementById('finTotal').textContent = formatCurrencyBR(fin.total);
       document.getElementById('finPaid').textContent = formatCurrencyBR(fin.paid);
       document.getElementById('finPending').textContent = formatCurrencyBR(fin.pending);
+      document.getElementById('finExpenses').textContent = formatCurrencyBR(expTotal);
+      document.getElementById('finNetProfit').textContent = formatCurrencyBR(netProfit);
 
       const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
       document.getElementById('progressFill').style.width = `${pct}%`;
@@ -4673,21 +6534,29 @@
       const batchCont = document.getElementById('mapsBatchContainer');
       const btnFull = document.getElementById('btnFullMaps');
       const batches = getPendingBatches();
-      if (batches.length > 0) {
+      if (visibleStops.length > 0) {
         fullMapsArea.style.display = 'block';
         if (batches.length === 1) {
           btnFull.style.display = 'inline-flex';
           batchCont.innerHTML = '';
-        } else {
+        } else if (batches.length > 1) {
           btnFull.style.display = 'none';
           batchCont.innerHTML = batches.map((b, i) => `
             <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="openFullRouteMaps(${i})">
               Maps Parte ${i + 1} (${b.length} paradas)
             </button>
           `).join('');
+        } else {
+          btnFull.style.display = 'none';
+          batchCont.innerHTML = '';
         }
       } else {
         fullMapsArea.style.display = 'none';
+        if (mapPreviewOpen) {
+          mapPreviewOpen = false;
+          const mp = document.getElementById('mapPreviewPanel');
+          if (mp) mp.classList.remove('open');
+        }
       }
 
       const listEl = document.getElementById('stopList');
@@ -4717,13 +6586,29 @@
         const freightHtml = hasFreight
           ? `<span class="stop-freight-val">Frete: ${formatCurrencyBR(s.freight)}</span>`
           : `<span class="stop-freight-empty" onclick="openEditStopModal('${s.id}')">Frete: informar valor</span>`;
+        const pmLabel = getPayMethodLabel(s.payMethod);
         const payChip = s.paid
-          ? `<span class="chip chip-pay-paid">✓ Pago${s.paidAt ? ' às ' + escapeHtml(s.paidAt) : ''}</span>`
-          : `<span class="chip chip-pay-pending">⏳ Pendente</span>`;
+          ? `<span class="chip chip-pay-paid">✓ Pago${pmLabel ? ' • ' + escapeHtml(pmLabel) : ''}${s.paidAt ? ' às ' + escapeHtml(s.paidAt) : ''}</span>`
+          : `<span class="chip chip-pay-pending">⏳ Pendente${pmLabel ? ' • ' + escapeHtml(pmLabel) : ''}</span>`;
+        const prioChip = s.priority === 'first'
+          ? `<span class="chip chip-prio-first">⬆️ 1ª da Rota</span>`
+          : (s.priority === 'last' ? `<span class="chip chip-prio-last">⬇️ Última</span>` : '');
+        const deadlineChip = s.deadline
+          ? `<span class="chip chip-deadline">⏰ ${escapeHtml(s.deadline)}</span>`
+          : '';
+        const hasPod = !!(s.pod && (s.pod.receiverName || s.pod.signatureDataUrl || (s.pod.photo && s.pod.photo.dataUrl)));
+        const podChip = hasPod
+          ? `<span class="chip chip-pod" onclick="openPodModal('${s.id}')">✍️ ${escapeHtml(s.pod.receiverName ? 'Rec.: ' + s.pod.receiverName : 'Comprovante')}</span>`
+          : '';
         const legHtml = (!s.done && s.legKm != null)
           ? `<div class="stop-leg">Trecho: ${s.legKm} km • ~${s.legMin} min</div>`
           : (s.done && s.doneAt ? `<div class="stop-leg" style="background:var(--success-bg);color:var(--success);">Concluída às ${escapeHtml(s.doneAt)}</div>` : '');
         const obsHtml = s.obs ? `<div class="stop-address" style="color:var(--obs-text);">📝 ${escapeHtml(s.obs)}</div>` : '';
+        const contactHtml = s.phone ? `
+          <div class="stop-contact-row">
+            <button type="button" class="btn btn-call btn-sm" style="padding:5px 9px; font-size:0.74rem;" onclick="callStopPhone('${s.id}')">📞 ${escapeHtml(s.phone)}</button>
+            <button type="button" class="btn btn-wa-soft btn-sm" style="padding:5px 9px; font-size:0.74rem;" onclick="whatsappStopClient('${s.id}')">💬 Avisar Cliente</button>
+          </div>` : '';
 
         return `
           <article class="stop-card ${isColeta ? 'type-coleta' : ''} ${s.done ? 'done' : ''}">
@@ -4735,9 +6620,13 @@
                   <span class="chip">${escapeHtml(s.state && s.state !== 'SP' ? formatCityUF(s.city, s.state) : s.city)}</span>
                   ${typeChip}
                   ${dateChip}
+                  ${prioChip}
+                  ${deadlineChip}
+                  ${podChip}
                 </div>
                 ${s.address ? `<div class="stop-address">${escapeHtml(s.address)}</div>` : ''}
                 ${obsHtml}
+                ${contactHtml}
                 <div class="stop-finance">
                   ${freightHtml}
                   ${payChip}
@@ -4746,16 +6635,20 @@
               </div>
             </div>
             <div class="stop-actions">
-              <div class="stop-actions-left">
+              <div class="stop-actions-left" style="flex-wrap:wrap;">
                 <button class="btn btn-primary btn-sm" onclick="openSingleStopMaps('${s.id}')">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
                   Maps
                 </button>
+                <button class="btn btn-waze btn-sm" onclick="openSingleStopWaze('${s.id}')" title="Abrir navegação no Waze">
+                  Waze
+                </button>
                 <button class="btn ${s.done ? 'btn-outline' : 'btn-secondary'} btn-sm" onclick="toggleStopDone('${s.id}')">
                   ${s.done ? 'Reabrir' : 'Concluir'}
                 </button>
-                <button class="btn ${s.paid ? 'btn-paid' : 'btn-pay'} btn-sm" onclick="toggleStopPaid('${s.id}')" title="${s.paid ? 'Toque para voltar a Pendente' : 'Marcar frete como Pago'}">
-                  ${s.paid ? '✓ Pago' : 'Marcar Pago'}
+                ${s.done ? `<button class="btn btn-outline btn-sm" onclick="openPodModal('${s.id}')">✍️ Canhoto</button>` : ''}
+                <button class="btn ${s.paid ? 'btn-paid' : 'btn-pay'} btn-sm" onclick="toggleStopPaid('${s.id}')" title="${s.paid ? 'Editar pagamento ou voltar a Pendente' : 'Registrar pagamento'}">
+                  ${s.paid ? '✓ Pago' : 'Pagar'}
                 </button>
               </div>
               <div class="stop-actions-right">
@@ -4768,18 +6661,22 @@
           </article>
         `;
       }).join('');
+      if (mapPreviewOpen) refreshRouteMap(false);
     }
 
     function toggleStopDone(id) {
       const s = stops.find(x => x.id === id);
       if (!s) return;
-      s.done = !s.done;
-      s.doneAt = s.done
-        ? new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-        : null;
+      if (!s.done) {
+        openPodModal(id);
+        return;
+      }
+      s.done = false;
+      s.doneAt = null;
       stops = [...stops.filter(x => !x.done), ...stops.filter(x => x.done)];
       saveState();
       renderRouteView();
+      showToast('Parada reaberta.');
     }
 
     function moveStop(idx, delta) {
@@ -4879,8 +6776,12 @@
       document.getElementById('inpStopCity').value = 'Taquaritinga';
       document.getElementById('inpStopState').value = 'SP';
       document.getElementById('inpStopName').value = '';
+      document.getElementById('inpStopPhone').value = '';
       document.getElementById('inpStopAddress').value = '';
       document.getElementById('inpStopFreight').value = '';
+      applyStopPayMethodDirect('');
+      setStopPriorityUI('normal');
+      document.getElementById('inpStopDeadline').value = '';
       document.getElementById('inpStopObs').value = '';
       document.getElementById('inpSaveFixed').checked = false;
       scopeForceOther.stop = false;
@@ -4907,8 +6808,12 @@
       document.getElementById('inpStopCity').value = s.city || '';
       document.getElementById('inpStopState').value = (s.state || 'SP').toUpperCase();
       document.getElementById('inpStopName').value = s.name || '';
+      document.getElementById('inpStopPhone').value = s.phone || '';
       document.getElementById('inpStopAddress').value = s.address || '';
       document.getElementById('inpStopFreight').value = formatCurrencyInput(s.freight);
+      applyStopPayMethodDirect(s.payMethod || '');
+      setStopPriorityUI(s.priority || 'normal');
+      document.getElementById('inpStopDeadline').value = s.deadline || '';
       document.getElementById('inpStopObs').value = s.obs || '';
       scopeForceOther.stop = !(matchQuickCity(s.city) && (s.state || 'SP') === 'SP');
       scopePinCache.stop = null;
@@ -4938,9 +6843,13 @@
       let city = document.getElementById('inpStopCity').value.trim();
       let state = (document.getElementById('inpStopState').value || 'SP').toUpperCase();
       const name = document.getElementById('inpStopName').value.trim();
+      const phone = formatPhoneBR(document.getElementById('inpStopPhone').value);
       let address = document.getElementById('inpStopAddress').value.trim();
       const freight = parseCurrencyBR(document.getElementById('inpStopFreight').value);
       const isPaid = document.getElementById('inpStopPayStatus').value === 'pago';
+      const payMethod = document.getElementById('inpStopPayMethod').value || '';
+      const priority = document.getElementById('inpStopPriority').value || 'normal';
+      const deadline = document.getElementById('inpStopDeadline').value.trim();
       const obs = document.getElementById('inpStopObs').value.trim();
       const saveFixed = document.getElementById('inpSaveFixed').checked;
 
@@ -4985,8 +6894,12 @@
               state: state || 'SP',
               address,
               freight,
+              phone,
               paid: isPaid,
               paidAt,
+              payMethod,
+              priority,
+              deadline,
               routeDate,
               obs,
               lat,
@@ -5022,8 +6935,13 @@
             state,
             address,
             freight,
+            phone,
             paid: isPaid,
             paidAt: isPaid ? nowTime : null,
+            payMethod,
+            priority,
+            deadline,
+            pod: null,
             routeDate,
             obs,
             lat,
@@ -5042,6 +6960,7 @@
               type,
               city,
               state,
+              phone,
               address,
               freight,
               obs,
@@ -5111,9 +7030,14 @@
             city: c.city,
             state: (c.state || 'SP').toUpperCase(),
             address: c.address,
+            phone: c.phone || '',
             freight: Number(c.freight) || 0,
             paid: false,
             paidAt: null,
+            payMethod: '',
+            priority: 'normal',
+            deadline: '',
+            pod: null,
             routeDate: chosenDate,
             obs: c.obs,
             lat: c.lat,
@@ -5163,7 +7087,7 @@
               <div style="font-weight:700;font-size:0.92rem;color:var(--blue-950);">
                 ${escapeHtml(c.name)} <span class="chip">${escapeHtml(c.city)}</span> <span class="chip ${c.type === 'coleta' ? 'chip-coleta' : 'chip-entrega'}">${getStopTypeLabel(c.type)}</span>
               </div>
-              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">${escapeHtml(c.address || 'Sem rua informada')}${Number(c.freight) > 0 ? ' • <strong>' + formatCurrencyBR(c.freight) + '</strong>' : ''}</div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">${escapeHtml(c.address || 'Sem rua informada')}${c.phone ? ' • 📞 ' + escapeHtml(c.phone) : ''}${Number(c.freight) > 0 ? ' • <strong>' + formatCurrencyBR(c.freight) + '</strong>' : ''}</div>
               ${c.obs ? `<div style="font-size:0.75rem;color:var(--obs-text);margin-top:2px;">📝 ${escapeHtml(c.obs)}</div>` : ''}
             </div>
             <div style="display:flex;gap:5px;" onclick="event.stopPropagation()">
@@ -5196,9 +7120,14 @@
             city: c.city,
             state: (c.state || 'SP').toUpperCase(),
             address: c.address,
+            phone: c.phone || '',
             freight: Number(c.freight) || 0,
             paid: false,
             paidAt: null,
+            payMethod: '',
+            priority: 'normal',
+            deadline: '',
+            pod: null,
             routeDate: chosenDate,
             obs: c.obs,
             lat: c.lat,
@@ -5229,6 +7158,7 @@
         document.getElementById('cliCity').value = c.city || '';
         document.getElementById('cliState').value = (c.state || 'SP').toUpperCase();
         document.getElementById('cliName').value = c.name || '';
+        document.getElementById('cliPhone').value = c.phone || '';
         document.getElementById('cliAddress').value = c.address || '';
         document.getElementById('cliFreight').value = formatCurrencyInput(c.freight);
         document.getElementById('cliObs').value = c.obs || '';
@@ -5241,6 +7171,7 @@
         document.getElementById('cliCity').value = 'Taquaritinga';
         document.getElementById('cliState').value = 'SP';
         document.getElementById('cliName').value = '';
+        document.getElementById('cliPhone').value = '';
         document.getElementById('cliAddress').value = '';
         document.getElementById('cliFreight').value = '';
         document.getElementById('cliObs').value = '';
@@ -5260,6 +7191,7 @@
       let city = document.getElementById('cliCity').value.trim();
       let state = (document.getElementById('cliState').value || 'SP').toUpperCase();
       const name = document.getElementById('cliName').value.trim();
+      const phone = formatPhoneBR(document.getElementById('cliPhone').value);
       let address = document.getElementById('cliAddress').value.trim();
       const type = document.getElementById('cliType').value === 'coleta' ? 'coleta' : 'entrega';
       const freight = parseCurrencyBR(document.getElementById('cliFreight').value);
@@ -5288,9 +7220,9 @@
         city = city || 'Ribeirão Preto';
         if (id) {
           const idx = clients.findIndex(x => x.id === id);
-          if (idx > -1) clients[idx] = { ...clients[idx], name, type, city, state, address, freight, obs, lat, lng };
+          if (idx > -1) clients[idx] = { ...clients[idx], name, phone, type, city, state, address, freight, obs, lat, lng };
         } else {
-          clients.unshift({ id: 'c_' + Date.now(), name, type, city, state, address, freight, obs, lat, lng });
+          clients.unshift({ id: 'c_' + Date.now(), name, phone, type, city, state, address, freight, obs, lat, lng });
         }
         saveState();
         closeClientModal();
