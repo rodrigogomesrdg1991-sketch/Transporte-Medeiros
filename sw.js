@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transporte-medeiros-v12';
+const CACHE_NAME = 'transporte-medeiros-v14';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,7 +17,13 @@ const EXTERNAL_CACHEABLE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(APP_SHELL);
+      await Promise.allSettled(
+        APP_SHELL.map((url) =>
+          fetch(url, { cache: 'no-store' }).then((res) => {
+            if (res && res.ok) return cache.put(url, res);
+          })
+        )
+      );
       await Promise.allSettled(
         EXTERNAL_CACHEABLE.map((url) =>
           fetch(url, { mode: 'cors' }).then((res) => {
@@ -43,11 +49,22 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Bypass SW completely for explicit update checks
+  if (url.searchParams.has('_tm_chk') || url.searchParams.has('_tm_upd')) {
+    return;
+  }
 
   // Never intercept external API calls (Photon, Nominatim, OSRM, ViaCEP, BrasilAPI, etc.)
   const isSameOrigin = url.origin === self.location.origin;
@@ -56,12 +73,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('index.html')) {
+  // Always network-first (no HTTP cache) for HTML navigation so GitHub/Vercel updates load right away
+  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('index.html')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+          }
           return res;
         })
         .catch(() => caches.match('./index.html'))
